@@ -1,8 +1,13 @@
 import yaml
 import os
+import logging
 from typing import List
 from src.persistence.storage import StorageBackend
 from src.domain.models import Record
+from src.persistence.import_normalizer import normalize_json_contacts
+
+logger = logging.getLogger(__name__)
+
 
 class YAMLStorage(StorageBackend):
     def __init__(self, filepath: str = "data/data.yaml"):
@@ -16,11 +21,27 @@ class YAMLStorage(StorageBackend):
     def load(self) -> List[Record]:
         if not os.path.exists(self.filepath):
             return []
+
         with open(self.filepath, "r", encoding="utf-8") as f:
             try:
-                data = yaml.safe_load(f)
-                if not data:
-                    return []
-                return [Record.from_dict(item) for item in data]
-            except yaml.YAMLError:
+                raw = yaml.safe_load(f)
+            except yaml.YAMLError as e:
+                logger.warning(f"YAMLStorage.load: failed to parse '{self.filepath}': {e}")
                 return []
+
+        if not raw:
+            return []
+
+        try:
+            normalized = normalize_json_contacts(raw)
+        except ValueError as e:
+            logger.warning(f"YAMLStorage.load: unsupported structure: {e}")
+            return []
+
+        records: List[Record] = []
+        for item in normalized:
+            try:
+                records.append(Record.from_dict(item))
+            except Exception as e:
+                logger.warning(f"YAMLStorage.load: skipping malformed record '{item.get('name', '?')}': {e}")
+        return records

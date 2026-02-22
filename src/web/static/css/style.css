@@ -218,21 +218,20 @@ body {
 
 .search-wrapper {
     position: relative;
-    display: flex;
-    align-items: center;
+    width: 100%;
 }
 
+/* Icon absolutely centered via translateY — never overlaps typed text */
 .search-icon {
     position: absolute;
-    left: 0.875rem;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
     font-size: 1rem;
     pointer-events: none;
     user-select: none;
-    z-index: 1;
     line-height: 1;
-    /* Prevent block layout */
-    display: flex;
-    align-items: center;
+    z-index: 1;
 }
 
 .live-search {
@@ -285,35 +284,77 @@ body {
 }
 
 /* ============================================================
-   TABLE — Columns, Hierarchy, Sticky Header
+   TABLE — Fixed layout, proper column sizing, no overlap
    ============================================================ */
 .contacts-table {
     width: 100%;
+    /* table-layout: fixed ensures columns honour explicit widths and
+       text cannot push columns wider than intended */
+    table-layout: fixed;
     border-collapse: collapse;
     text-align: left;
     font-size: 0.875rem;
 }
 
+/*
+  Column width allocation across the 8 columns:
+  Name | Phones | Email | Birthday | Days | Tags | Notes | Actions
+  Each col element in the HTML <colgroup> maps to these widths.
+*/
+.col-name     { width: 14%; }
+.col-phones   { width: 13%; }
+.col-email    { width: 16%; }
+.col-birthday { width: 10%; }
+.col-days     { width: 7%; }
+.col-tags     { width: 11%; }
+.col-notes    { width: 18%; }
+.col-actions  { width: 11%; }
+
 .contacts-table th {
-    padding: 0.875rem 1.25rem;
-    background: rgba(15, 23, 42, 0.6);
+    padding: 0.875rem 1rem;
+    background: rgba(15, 23, 42, 0.8);
     color: var(--text-muted);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     border-bottom: 1px solid var(--border);
+    /* Sticky — z-index on the parent thead avoids per-cell stacking conflicts */
     position: sticky;
-    top: 60px;     /* height of header */
+    top: 57px;
+    z-index: 5;
+    vertical-align: middle;
+}
+
+/* thead itself gets a higher z-index so it lifts above tbody on scroll
+   without each th creating its own stacking context */
+.contacts-table thead {
+    position: relative;
     z-index: 10;
 }
 
 .contacts-table td {
-    padding: 0.9rem 1.25rem;
+    padding: 0.875rem 1rem;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
     color: var(--text-primary);
+    /* Clamp overflow — never let one cell push into the next */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-height: 60px;
+    max-width: 0;   /* Required for text-overflow to work with table-layout:fixed */
+}
+
+/* Notes and tags cells should wrap, not truncate */
+.contacts-table td.cell-notes,
+.contacts-table td.cell-tags {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
 }
 
 .contacts-table tbody tr {
@@ -334,7 +375,21 @@ body {
 }
 .sortable:hover { color: var(--text-secondary); }
 
-/* Notes column width control */
+/* Notes column — clamped text only */
+.notes-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    white-space: normal;
+    word-break: break-word;
+}
+
 .notes-col { max-width: 220px; }
 
 /* ============================================================
@@ -354,31 +409,63 @@ body {
     white-space: nowrap;
 }
 
-/* Birthday status pills — more refined */
-.bday-urgent {
-    background: rgba(239, 68, 68, 0.15);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.35);
+/* Birthday chips — now inside .birthday-wrapper */
+.birthday-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
-.bday-soon {
-    background: rgba(251, 191, 36, 0.15);
-    color: #fde68a;
-    border: 1px solid rgba(251, 191, 36, 0.35);
-}
-.bday-normal {
+
+.days-badge {
     background: rgba(52, 211, 153, 0.15);
-    color: #6ee7b7;
-    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.age-badge {
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Birthday TODAY — glow highlight */
+.days-badge.today {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fde68a;
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+.age-badge.today {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fde68a;
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
 }
 
 /* ============================================================
-   ACTIONS CELL (split column — Fix #2)
+   ACTIONS CELL — Dedicated column, never overlaps
    ============================================================ */
 .actions-cell {
-    white-space: nowrap;
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 0.5rem;
+    gap: 6px;
+    /* Prevent flex children from collapsing the column */
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: visible; /* buttons must always be clickable */
 }
 
 /* Notes cell */

@@ -30,6 +30,16 @@
     <h2>Contacts</h2>
     <div style="overflow-x: auto;">
         <table class="contacts-table" id="contactsTable">
+            <colgroup>
+                <col class="col-name">
+                <col class="col-phones">
+                <col class="col-email">
+                <col class="col-birthday">
+                <col class="col-days">
+                <col class="col-tags">
+                <col class="col-notes">
+                <col class="col-actions">
+            </colgroup>
             <thead>
                 <tr>
                     <th data-sort="name"     class="sortable">🧑 Name ⇕</th>
@@ -38,8 +48,7 @@
                     <th data-sort="birthday" class="sortable">🎂 Birthday ⇕</th>
                     <th>⏳ Days</th>
                     <th data-sort="tag"      class="sortable">🏷 Tags ⇕</th>
-                    <th class="notes-col">📝 Notes</th>
-                    <!-- FIX #2: Dedicated Actions column, separate from Notes -->
+                    <th>📝 Notes</th>
                     <th>⚙ Actions</th>
                 </tr>
             </thead>

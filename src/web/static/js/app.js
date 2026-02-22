@@ -419,13 +419,21 @@ document.addEventListener('DOMContentLoaded', () => {
         records.forEach(r => {
             const tr = document.createElement('tr');
             
-            // Birthday chip logic
-            let bdayChip = '';
-            if (r.days_to_birthday !== null) {
-                let pClass = 'bday-normal';
-                if (r.days_to_birthday < 7) pClass = 'bday-urgent';
-                else if (r.days_to_birthday <= 30) pClass = 'bday-soon';
-                bdayChip = `<span class="tag ${pClass}">${r.days_to_birthday}d</span>`;
+            // Birthday wrapper: days badge + age badge
+            let bdayCell = '<span style="color:var(--text-muted)">—</span>';
+            if (r.days_to_birthday !== null && r.days_to_birthday !== undefined) {
+                const isToday = r.days_to_birthday === 0;
+                const todayClass = isToday ? ' today' : '';
+                const dayLabel = isToday ? '🎉 Today!' : `${r.days_to_birthday}d`;
+                const ageLabel = r.age_next !== null && r.age_next !== undefined
+                    ? `${r.age_next} yrs` + (isToday ? ' 🎉' : '')
+                    : '';
+                bdayCell = `
+                    <div class="birthday-wrapper">
+                        <span class="days-badge${todayClass}">${dayLabel}</span>
+                        ${ageLabel ? `<span class="age-badge${todayClass}">${ageLabel}</span>` : ''}
+                    </div>
+                `;
             }
 
             // Notes cell (clamped, with expand)
@@ -440,9 +448,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>${escapeHtml(r.phones.join(', ')) || '<span style="color:var(--text-muted)">—</span>'}</td>
                 <td>${escapeHtml(r.emails.join(', ')) || '<span style="color:var(--text-muted)">—</span>'}</td>
                 <td>${escapeHtml(r.birthday || '') || '<span style="color:var(--text-muted)">—</span>'}</td>
-                <td>${bdayChip || '<span style="color:var(--text-muted)">—</span>'}</td>
-                <td>${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') || '<span style="color:var(--text-muted)">—</span>'}</td>
-                <td>${notesCell}</td>
+                <td>${bdayCell}</td>
+                <td class="cell-tags">${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') || '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td class="cell-notes">${notesCell}</td>
                 <td class="actions-cell">
                     <button class="btn btn-small btn-primary edit-btn" data-record='${JSON.stringify(r).replace(/'/g, "&apos;")}'>✏ Edit</button>
                     <button class="btn btn-small btn-danger delete-btn" data-name="${escapeHtml(r.name)}">🗑</button>

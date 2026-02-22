@@ -71,6 +71,15 @@ class Birthday:
             next_birthday = next_birthday.replace(year=today.year + 1)
         return (next_birthday - today).days
 
+    def age_next_birthday(self) -> int:
+        """Return the age the contact will turn on their NEXT birthday."""
+        today = datetime.now().date()
+        date_obj = self._date_obj.date()
+        next_birthday = date_obj.replace(year=today.year)
+        if next_birthday < today:
+            next_birthday = next_birthday.replace(year=today.year + 1)
+        return next_birthday.year - date_obj.year
+
     def __repr__(self):
         return f"Birthday('{self.value}')"
 
@@ -131,6 +140,12 @@ class Record:
             return self.birthday.days_to_birthday()
         return None
 
+    def get_age_next_birthday(self) -> Optional[int]:
+        """Return the age the contact will turn on their next birthday, or None."""
+        if self.birthday:
+            return self.birthday.age_next_birthday()
+        return None
+
     def add_phone(self, phone: Phone):
         if phone.value not in [p.value for p in self.phones]:
             self.phones.append(phone)
@@ -172,7 +187,8 @@ class Record:
             "birthday": self.birthday.value if self.birthday else None,
             "tags": [t.value for t in self.tags],
             "notes": [n.value for n in self.notes],
-            "days_to_birthday": self.get_days_to_birthday()
+            "days_to_birthday": self.get_days_to_birthday(),
+            "age_next": self.get_age_next_birthday(),
         }
 
     @classmethod
