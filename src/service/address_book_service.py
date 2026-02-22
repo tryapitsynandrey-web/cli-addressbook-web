@@ -1,5 +1,6 @@
 from typing import Any, Optional, Dict, List
 from src.domain.models import Record, AddressBook, Phone, Email, Birthday, Tag, Note
+from src.domain.exceptions import DomainValidationError
 from src.persistence.storage import StorageBackend
 from src.persistence.json_storage import JSONStorage
 from src.persistence.csv_storage import CSVStorage
@@ -7,6 +8,9 @@ from src.persistence.pkl_storage import PickleStorage
 from src.persistence.yaml_storage import YAMLStorage
 from src.persistence.sqlite_storage import SQLiteStorage
 import os
+import logging
+
+logger = logging.getLogger(__name__)
 
 class AddressBookService:
     def __init__(self):
@@ -100,34 +104,89 @@ class AddressBookService:
 
         self._save_all()
 
-    def import_data(self, backend: StorageBackend) -> int:
+    def import_data(self, backend: StorageBackend) -> Dict[str, int]:
         imported_records = backend.load()
-        added_count = 0
-        for r in imported_records:
-            existing = self.book.find(r.name)
+        stats = {"imported": 0, "merged": 0, "skipped": 0}
+        
+        for pending_record in imported_records:
+            # Step 3 - Schema Validation
+            # Try to cast everything using Domain layer rules to catch malformed nodes
+            try:
+                # Force checking the name first. If invalid, the Record __init__ will fail.
+                valid_record = Record(pending_record.name)
+                
+                # Try phones, skip specific bad ones but keep good ones
+                for p in pending_record.phones:
+                    try:
+                        valid_record.add_phone(Phone(p.value))
+                    except DomainValidationError:
+                        logger.warning(f"Skipped invalid phone '{p.value}' for {valid_record.name}")
+                        
+                # Try emails
+                for e in pending_record.emails:
+                    try:
+                        valid_record.add_email(Email(e.value))
+                    except DomainValidationError:
+                        logger.warning(f"Skipped invalid email '{e.value}' for {valid_record.name}")
+                        
+                # Try birthday. If bad, set to None but don't reject the whole contact.
+                if pending_record.birthday:
+                    try:
+                        valid_record.set_birthday(Birthday(pending_record.birthday.value))
+                    except DomainValidationError:
+                        logger.warning(f"Skipped invalid birthday '{pending_record.birthday.value}' for {valid_record.name}")
+                        
+                # Try tags
+                for t in pending_record.tags:
+                    try:
+                        valid_record.add_tag(Tag(t.value))
+                    except DomainValidationError:
+                        logger.warning(f"Skipped invalid tag '{t.value}' for {valid_record.name}")
+                        
+                # Notes just carry over
+                for n in pending_record.notes:
+                    valid_record.add_note(Note(n.value))
+                    
+            except DomainValidationError as e:
+                # Name was entirely missing or corrupt. We reject the contact completely.
+                logger.warning(f"Skipped corrupt record entirely: {str(e)}")
+                stats["skipped"] += 1
+                continue
+            except Exception as e:
+                # Unforeseen parse error, e.g. .name didn't exist
+                logger.warning(f"Skipped malformed record: {str(e)}")
+                stats["skipped"] += 1
+                continue
+
+            # Step 4 - Merge logic for valid record
+            existing = self.book.find(valid_record.name)
             if existing:
-                # Merge logic: Add new phones, emails, tags
-                for p in r.phones:
+                # Merge logic: Add new elements uniquely
+                for p in valid_record.phones:
                     existing.add_phone(p)
-                for e in r.emails:
+                for e in valid_record.emails:
                     existing.add_email(e)
-                for t in r.tags:
+                for t in valid_record.tags:
                     existing.add_tag(t)
-                for n in r.notes:
+                for n in valid_record.notes:
                     existing.add_note(n)
-                # Overwrite birthday if new one exists
-                if r.birthday:
-                    existing.set_birthday(r.birthday)
+                # Overwrite birthday ONLY if the new valid_record actually has one
+                if valid_record.birthday:
+                    existing.set_birthday(valid_record.birthday)
+                
+                stats["merged"] += 1
             else:
-                self.book.add_record(r)
-                added_count += 1
+                self.book.add_record(valid_record)
+                stats["imported"] += 1
                 
         # Phase 2 constraint: Sort contacts deterministically after merge
         sorted_records = self.book.sort("name")
         self.book.set_records(sorted_records)
         
+        # Step 5 - Storage Sync (guarantees all 5 formats)
         self._save_all()
-        return added_count
+        
+        return stats
 
     def export_data(self, backend: StorageBackend) -> None:
         # Since all 5 backends are live-synced, an 'export' is just 

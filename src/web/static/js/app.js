@@ -308,7 +308,8 @@ document.addEventListener('DOMContentLoaded', () => {
             resetImportState();
             
             if(data.status === 'success') { 
-                showToast(data.added + ' contacts logically merged/imported.', 'success');
+                const msg = `Import complete — ${data.imported} added, ${data.merged} merged, ${data.skipped} skipped.`;
+                showToast(msg, 'success');
                 loadContacts();
             } else {
                 showToast(typeof data.message === 'string' ? data.message : "An unknown error occurred", 'error');
@@ -411,37 +412,40 @@ document.addEventListener('DOMContentLoaded', () => {
         tbody.innerHTML = '';
         
         if (records.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No contacts found.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--text-muted);">No contacts found. Add one above!</td></tr>';
             return;
         }
 
         records.forEach(r => {
             const tr = document.createElement('tr');
             
-            // Birthday Logic (Phase 2 constraint)
+            // Birthday chip logic
             let bdayChip = '';
             if (r.days_to_birthday !== null) {
                 let pClass = 'bday-normal';
                 if (r.days_to_birthday < 7) pClass = 'bday-urgent';
                 else if (r.days_to_birthday <= 30) pClass = 'bday-soon';
-                bdayChip = `<span class="tag ${pClass}">${r.days_to_birthday} days</span>`;
+                bdayChip = `<span class="tag ${pClass}">${r.days_to_birthday}d</span>`;
             }
+
+            // Notes cell (clamped, with expand)
+            const notesStr = escapeHtml(r.notes.join('; '));
+            const notesCell = `
+                <div class="notes-text">${notesStr || '<span style="color:var(--text-muted)">—</span>'}</div>
+                ${notesStr.length > 80 ? '<span class="notes-more" onclick="this.previousElementSibling.style[\'webkitLineClamp\']=\'unset\';this.style.display=\'none\';">Read more</span>' : ''}
+            `;
 
             tr.innerHTML = `
                 <td><strong>${escapeHtml(r.name)}</strong></td>
-                <td>${escapeHtml(r.phones.join(', '))}</td>
-                <td>${escapeHtml(r.emails.join(', '))}</td>
-                <td>${escapeHtml(r.birthday || '')}</td>
-                <td>${bdayChip}</td>
-                <td>${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</td>
+                <td>${escapeHtml(r.phones.join(', ')) || '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td>${escapeHtml(r.emails.join(', ')) || '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td>${escapeHtml(r.birthday || '') || '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td>${bdayChip || '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td>${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') || '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td>${notesCell}</td>
                 <td class="actions-cell">
-                    <button class="btn btn-small btn-primary edit-btn" data-record='${JSON.stringify(r).replace(/'/g, "&apos;")}'>Edit</button>
-                    <button class="btn btn-small btn-danger delete-btn" data-name="${escapeHtml(r.name)}" style="margin-left: 0.25rem;">🗑 Delete</button>
-                    
-                    <div class="notes-cell" style="margin-top: 0.5rem;">
-                        <div class="notes-text">${escapeHtml(r.notes.join('; '))}</div>
-                        ${r.notes.join('; ').length > 80 ? '<span class="notes-more" onclick="this.previousElementSibling.style.display=\'block\';this.style.display=\'none\';">Read more</span>' : ''}
-                    </div>
+                    <button class="btn btn-small btn-primary edit-btn" data-record='${JSON.stringify(r).replace(/'/g, "&apos;")}'>✏ Edit</button>
+                    <button class="btn btn-small btn-danger delete-btn" data-name="${escapeHtml(r.name)}">🗑</button>
                 </td>
             `;
             tbody.appendChild(tr);

@@ -1,4 +1,6 @@
 import os
+import tempfile
+import logging
 from flask import Flask, render_template, request, jsonify, send_file
 from src.persistence.json_storage import JSONStorage
 from src.persistence.csv_storage import CSVStorage
@@ -7,6 +9,10 @@ from src.persistence.yaml_storage import YAMLStorage
 from src.persistence.sqlite_storage import SQLiteStorage
 from src.service.address_book_service import AddressBookService
 from src.domain.exceptions import DomainValidationError
+
+# Configure standard logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 def get_backend(format_str: str, filepath: str):
     if format_str == "csv":
@@ -96,15 +102,17 @@ def create_app():
     @app.route("/api/import", methods=["POST"])
     def api_import():
         if 'file' not in request.files:
-            return jsonify({"status": "error", "message": "No file uploaded"}), 400
+            logger.warning("Import failed: No file parameter in request")
+            return jsonify({"status": "error", "message": "No file uploaded", "details": "The 'file' field is missing from the form data"}), 400
             
         file = request.files['file']
-        if file.filename == '':
-            return jsonify({"status": "error", "message": "No file selected"}), 400
+        if not file or file.filename == '':
+            logger.warning("Import failed: Empty filename received")
+            return jsonify({"status": "error", "message": "No file selected", "details": "The uploaded file has no name"}), 400
             
         ext = file.filename.rsplit('.', 1)[1].lower() if '.' in file.filename else ''
         
-        # Needs to match parser types
+        # Needs to match parser types strictly
         format_map = {
             'json': 'json',
             'csv': 'csv',
@@ -115,22 +123,46 @@ def create_app():
         }
         
         if ext not in format_map:
-            return jsonify({"status": "error", "message": f"Unsupported file format: {ext}"}), 400
+            logger.warning(f"Import failed: Unsupported extension '{ext}'")
+            return jsonify({"status": "error", "message": f"Unsupported file format: {ext}", "details": f"Allowed extensions: {', '.join(format_map.keys())}"}), 400
             
         fmt = format_map[ext]
+        logger.info(f"Starting import for format '{fmt}' from file '{file.filename}'")
         
-        # Save the file temporarily so the storage backend can parse it directly
-        temp_path = os.path.join("data", f"temp_import.{ext}")
+        # Save the file to a secure temporary location using tempfile
+        temp_fd, temp_path = tempfile.mkstemp(suffix=f".{ext}")
+        os.close(temp_fd) # Close the file descriptor so we can open it safely elsewhere
+        
         try:
             file.save(temp_path)
             backend = get_backend(fmt, temp_path)
-            added = service.import_data(backend)
-            return jsonify({"status": "success", "added": added}), 200
+            stats = service.import_data(backend)
+            
+            logger.info(f"Import successful: {stats['imported']} imported, {stats['merged']} merged, {stats['skipped']} skipped")
+            return jsonify({
+                "status": "success", 
+                "imported": stats["imported"],
+                "merged": stats["merged"],
+                "skipped": stats["skipped"]
+            }), 200
+            
         except Exception as e:
-            return jsonify({"status": "error", "message": "Failed to parse imported file. Ensure it matches standard schematics."}), 400
+            # We hit a backend parsing error or unhandled bug
+            logger.error(f"Import process failed: {str(e)}")
+            return jsonify({
+                "status": "error", 
+                "message": "Failed to parse imported file.", 
+                "details": "Ensure the file matches the standard Address Book schema and is not corrupted."
+            }), 400
+            
         finally:
+            # Guaranteed cleanup
             if os.path.exists(temp_path):
-                os.remove(temp_path)
+                try:
+                    os.remove(temp_path)
+                    logger.debug(f"Cleaned up temporary file: {temp_path}")
+                except Exception as cleanup_err:
+                    logger.error(f"Failed to clean up temporary file {temp_path}: {str(cleanup_err)}")
 
     @app.route("/api/export", methods=["GET"])
     def api_export():

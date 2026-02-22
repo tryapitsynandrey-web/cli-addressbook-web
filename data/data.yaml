@@ -1,1 +1,11 @@
-[]
+- birthday: '2001-11-11'
+  days_to_birthday: 262
+  emails:
+  - aerga@gmail.com
+  name: Bob
+  notes:
+  - 5 usa
+  phones:
+  - '+380952788737'
+  tags:
+  - work
