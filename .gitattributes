@@ -1,2 +1,12 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Exclude generated data files from language statistics
+*.json linguist-generated=true
+*.csv linguist-generated=true
+data.pkl linguist-generated=true
+
+# Keep stats clear and accurate for the portfolio
+*.html linguist-detectable=true
+*.css linguist-detectable=true
+*.py linguist-detectable=true

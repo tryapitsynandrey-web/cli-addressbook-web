@@ -1,0 +1,532 @@
+class NotificationController {
+    constructor(messages) {
+        this.messages = messages || {
+            email: ["Invalid email"], phone: ["Invalid phone number"], 
+            birthday: ["Invalid birthday"], language: ["Invalid characters used"], 
+            success: ["Success"], error: ["Error occurred"]
+        };
+        this.counters = { email: 0, phone: 0, birthday: 0, language: 0, success: 0, error: 0 };
+    }
+
+    getMessage(type) {
+        const pool = this.messages[type] || this.messages['error'];
+        const msg = pool[this.counters[type] % pool.length];
+        this.counters[type]++;
+        return msg;
+    }
+
+    interpretBackendError(msg) {
+        const lower = (msg || "").toLowerCase();
+        if (lower.includes('email')) return 'email';
+        if (lower.includes('phone')) return 'phone';
+        if (lower.includes('birthday')) return 'birthday';
+        if (lower.includes('latin') || lower.includes('language') || lower.includes('alphanumeric') || lower.includes('empty')) return 'language';
+        return 'error';
+    }
+}
+
+const uxMessagesElement = document.getElementById('uxMessagesData');
+let uxMessages = null;
+if (uxMessagesElement) {
+    try {
+        uxMessages = JSON.parse(uxMessagesElement.textContent);
+    } catch (e) {
+        console.error("Failed to parse UX messages", e);
+    }
+}
+const notifier = new NotificationController(uxMessages);
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // DOM Elements
+    const searchInput = document.getElementById('searchInput');
+    const tableHeaders = document.querySelectorAll('.sortable');
+
+    const exportModal = document.getElementById('exportModal');
+    const importModal = document.getElementById('importModal');
+    const closeButtons = document.querySelectorAll('.close-modal, .close-import-modal');
+
+    const addContactBtn = document.getElementById('addContactBtn');
+    const importBtn = document.getElementById('importBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const contactForm = document.getElementById('contactForm');
+    const executeExportBtn = document.getElementById('executeExportBtn');
+    const executeImportBtn = document.getElementById('executeImportBtn');
+    const cancelContactBtn = document.getElementById('cancelContactBtn');
+
+    // Drag-and-drop Elements
+    const dragDropZone = document.getElementById('dragDropZone');
+    const importFileInput = document.getElementById('importFileInput');
+    const importPreview = document.getElementById('importPreview');
+    const previewFormat = document.getElementById('previewFormat');
+    const previewCount = document.getElementById('previewCount');
+
+    let currentSort = '';
+    let currentSearch = '';
+    let pendingImportFile = null;
+
+    checkWelcomeModal();
+    loadContacts();
+
+    // Setup input listeners for real-time validation
+    const validators = {
+        'Name': { required: true, regex: /^[A-Za-z\s\-]+$/, msgType: 'language' },
+        'Phones': { required: false, split: true, regex: /^\+(380\d{9}|1\d{10}|44\d{10}|[34]\d{8,14})$/, msgType: 'phone' },
+        'Emails': { required: false, split: true, regex: /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]{2,24}$/, msgType: 'email' },
+        'Birthday': { required: false, custom: (val) => {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
+            const dateObj = new Date(val);
+            if (isNaN(dateObj) || dateObj.getFullYear() < 1900 || dateObj > new Date()) return false;
+            return true;
+        }, msgType: 'birthday' },
+        'Tags': { required: false, split: true, regex: /^[A-Za-z0-9\s\-]+$/, msgType: 'language' },
+        'Notes': { required: false, split: true, regex: /^[A-Za-z0-9\s\-\.,!?\'\"()]+$/, msgType: 'language' }
+    };
+
+    function validateField(suffix, showUI = true) {
+        const input = document.getElementById('contact' + suffix);
+        const rules = validators[suffix];
+        let val = input.value.trim();
+        let isValid = true;
+        
+        if (rules.required && !val) {
+            isValid = false;
+        } else if (val) {
+            if (rules.split) {
+                const parts = val.split(',');
+                for (let part of parts) {
+                    part = part.trim();
+                    if (part.length > 0 && rules.regex && !rules.regex.test(part)) {
+                        isValid = false;
+                    }
+                }
+            } else if (rules.regex) {
+                if (!rules.regex.test(val)) isValid = false;
+            } else if (rules.custom) {
+                if (!rules.custom(val)) isValid = false;
+            }
+        }
+        
+        if (showUI) {
+            if (!isValid) {
+                if (!input.classList.contains('input-invalid') || document.getElementById('error-' + suffix.toLowerCase()).innerText === '') {
+                    setInlineError('contact' + suffix, 'error-' + suffix.toLowerCase(), notifier.getMessage(rules.msgType));
+                }
+            } else {
+                input.classList.remove('input-invalid');
+                const errDiv = document.getElementById('error-' + suffix.toLowerCase());
+                if (errDiv) {
+                    errDiv.style.display = 'none';
+                    errDiv.innerText = '';
+                }
+            }
+        }
+        return isValid;
+    }
+
+    function checkFormValidity() {
+        let isFormValid = true;
+        Object.keys(validators).forEach(suffix => {
+            if (!validateField(suffix, false)) isFormValid = false;
+        });
+        const saveBtn = document.getElementById('saveContactBtn');
+        if (saveBtn) saveBtn.disabled = !isFormValid;
+        return isFormValid;
+    }
+
+    Object.keys(validators).forEach(suffix => {
+        const el = document.getElementById('contact' + suffix);
+        if(el) {
+            el.addEventListener('input', () => { validateField(suffix, true); checkFormValidity(); });
+            el.addEventListener('blur', () => { validateField(suffix, true); checkFormValidity(); });
+        }
+    });
+
+    // Events
+    searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        loadContacts();
+    });
+
+    tableHeaders.forEach(th => {
+        th.addEventListener('click', () => {
+            currentSort = th.dataset.sort;
+            loadContacts();
+        });
+    });
+
+    addContactBtn.addEventListener('click', () => openModal());
+
+    closeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            contactModal.style.display = 'none';
+            exportModal.style.display = 'none';
+            importModal.style.display = 'none';
+            clearInlineErrors();
+            resetImportState();
+        });
+    });
+    
+    cancelContactBtn.addEventListener('click', () => {
+        contactModal.style.display = 'none';
+        clearInlineErrors();
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target == contactModal) { contactModal.style.display = 'none'; clearInlineErrors(); }
+        if (e.target == exportModal) exportModal.style.display = 'none';
+        if (e.target == importModal) { importModal.style.display = 'none'; resetImportState(); }
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveContact();
+    });
+
+    // UX EXPORT MODAL LOGIC (PHASE 3)
+    exportBtn.addEventListener('click', () => {
+        exportModal.style.display = 'block';
+    });
+
+    executeExportBtn.addEventListener('click', async () => {
+        const format = document.getElementById('exportFormat').value;
+        const confirmed = await showConfirm('Confirm Export', 'This will download your current contacts as a ' + format.toUpperCase() + ' file. Proceed?');
+        if (!confirmed) return;
+        
+        window.location.href = `/api/export?format=${format}`;
+        exportModal.style.display = 'none';
+    });
+
+    // UX IMPORT MODAL LOGIC (PHASE 4)
+    importBtn.addEventListener('click', () => {
+        resetImportState();
+        importModal.style.display = 'block';
+    });
+
+    dragDropZone.addEventListener('click', () => {
+        importFileInput.click();
+    });
+
+    dragDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dragDropZone.style.borderColor = '#3730A3';
+        dragDropZone.style.background = '#eef2ff';
+    });
+
+    dragDropZone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dragDropZone.style.borderColor = '#ccc';
+        dragDropZone.style.background = '#fafafa';
+    });
+
+    dragDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dragDropZone.style.borderColor = '#ccc';
+        dragDropZone.style.background = '#fafafa';
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleFileUpload(e.dataTransfer.files[0]);
+        }
+    });
+
+    importFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+            handleFileUpload(e.target.files[0]);
+        }
+    });
+
+    function handleFileUpload(file) {
+        pendingImportFile = file;
+        const ext = file.name.split('.').pop().toLowerCase();
+        
+        // Fast UI spoof for format before full server ingest parsing (which happens at execute)
+        previewFormat.innerText = ext.toUpperCase();
+        previewCount.innerText = "Ready to merge";
+        importPreview.style.display = 'block';
+        executeImportBtn.disabled = false;
+    }
+
+    function resetImportState() {
+        pendingImportFile = null;
+        importFileInput.value = '';
+        importPreview.style.display = 'none';
+        executeImportBtn.disabled = true;
+        dragDropZone.style.borderColor = '#ccc';
+        dragDropZone.style.background = '#fafafa';
+    }
+
+    executeImportBtn.addEventListener('click', async () => {
+        if (!pendingImportFile) return;
+
+        const confirmed = await showConfirm('Confirm Import', 'Are you sure you wish to merge these contacts? Missing fields will be populated.');
+        if (!confirmed) return;
+        
+        const formData = new FormData();
+        formData.append('file', pendingImportFile);
+        
+        try {
+            const res = await fetch('/api/import', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            
+            importModal.style.display = 'none';
+            resetImportState();
+            
+            if(data.status === 'success') { 
+                showConfirm('Success', data.added + ' contacts logically merged/imported.', true);
+                loadContacts();
+            } else {
+                showConfirm('Error', typeof data.message === 'string' ? data.message : "An unknown error occurred", true);
+            }
+        } catch (err) {
+            importModal.style.display = 'none';
+            showConfirm('Error', 'Failed to upload or parse data appropriately.', true);
+        }
+    });
+
+    // Functions
+    function showConfirm(title, message, isAlert = false) {
+        return new Promise((resolve) => {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('confirmTitle').innerText = title;
+            document.getElementById('confirmMessage').innerText = message;
+            
+            const yesBtn = document.getElementById('confirmYesBtn');
+            const noBtn = document.getElementById('confirmNoBtn');
+            
+            yesBtn.innerText = isAlert ? 'OK' : 'Confirm';
+            noBtn.style.display = isAlert ? 'none' : 'inline-block';
+            
+            modal.style.display = 'block';
+            yesBtn.focus();
+            
+            const cleanup = () => {
+                modal.style.display = 'none';
+                yesBtn.removeEventListener('click', onYes);
+                noBtn.removeEventListener('click', onNo);
+                window.removeEventListener('click', onWindowClick);
+                window.removeEventListener('keydown', onEsc);
+            };
+            
+            const onYes = () => { cleanup(); resolve(true); };
+            const onNo = () => { cleanup(); resolve(false); };
+            const onWindowClick = (e) => { if (e.target == modal) { cleanup(); resolve(false); } };
+            const onEsc = (e) => { if (e.key === 'Escape') { cleanup(); resolve(false); } };
+            
+            yesBtn.addEventListener('click', onYes);
+            noBtn.addEventListener('click', onNo);
+            window.addEventListener('click', onWindowClick);
+            window.addEventListener('keydown', onEsc);
+        });
+    }
+
+    function setInlineError(fieldId, errorId, message) {
+        const input = document.getElementById(fieldId);
+        const errDiv = document.getElementById(errorId);
+        if (!input || !errDiv) return;
+        input.classList.add('input-invalid');
+        errDiv.innerText = message;
+        errDiv.style.display = 'block';
+    }
+
+    function clearInlineErrors() {
+        document.querySelectorAll('.inline-error').forEach(el => {
+            el.style.display = 'none';
+            el.innerText = '';
+        });
+        document.querySelectorAll('.input-invalid').forEach(el => {
+            el.classList.remove('input-invalid');
+        });
+    }
+
+    function loadContacts() {
+        let url = '/api/contacts?';
+        if (currentSearch) url += `q=${encodeURIComponent(currentSearch)}&`;
+        if (currentSort) url += `sort=${currentSort}`;
+
+        fetch(url)
+            .then(res => res.json())
+            .then(data => renderTable(data));
+    }
+
+    function renderTable(records) {
+        const tbody = document.querySelector('#contactsTable tbody');
+        tbody.innerHTML = '';
+        
+        if (records.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No contacts found.</td></tr>';
+            return;
+        }
+
+        records.forEach(r => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${escapeHtml(r.name)}</strong></td>
+                <td>${escapeHtml(r.phones.join(', '))}</td>
+                <td>${escapeHtml(r.emails.join(', '))}</td>
+                <td>${escapeHtml(r.birthday || '')}</td>
+                <td>${r.days_to_birthday !== null ? r.days_to_birthday : ''}</td>
+                <td>${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</td>
+                <td class="actions-cell">
+                    <button class="btn btn-small btn-primary edit-btn" data-record='${JSON.stringify(r).replace(/'/g, "&apos;")}'>Edit</button>
+                    <button class="btn btn-small btn-danger delete-btn" data-name="${escapeHtml(r.name)}">Delete</button>
+                    <div style="font-size: 0.75rem; margin-top: 4px; color: #666;">Notes: ${escapeHtml(r.notes.join('; '))}</div>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const record = JSON.parse(e.target.dataset.record);
+                openModal(record);
+            });
+        });
+
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const name = e.target.dataset.name;
+                const confirmed = await showConfirm("Delete Contact", `Are you sure you want to permanently delete '${name}'?`);
+                if (confirmed) {
+                    deleteContact(name);
+                }
+            });
+        });
+    }
+
+    function openModal(record = null) {
+        clearInlineErrors();
+        document.getElementById('modalTitle').innerText = record ? 'Edit Contact' : 'Add Contact';
+        document.getElementById('originalName').value = record ? record.name : '';
+        document.getElementById('contactName').value = record ? record.name : '';
+        document.getElementById('contactPhones').value = record ? record.phones.join(', ') : '';
+        document.getElementById('contactEmails').value = record ? record.emails.join(', ') : '';
+        document.getElementById('contactBirthday').value = record ? (record.birthday || '') : '';
+        document.getElementById('contactTags').value = record ? record.tags.join(', ') : '';
+        document.getElementById('contactNotes').value = record ? record.notes.join(', ') : '';
+        
+        contactModal.style.display = 'block';
+        
+        // Ensure form validation block handles empty "Add Contact" vs populated "Edit Contact"
+        Object.keys(validators).forEach(suffix => validateField(suffix, false));
+        checkFormValidity();
+    }
+
+    function saveContact() {
+        if (!checkFormValidity()) {
+            Object.keys(validators).forEach(suffix => validateField(suffix, true));
+            return;
+        }
+        clearInlineErrors();
+
+        const originalName = document.getElementById('originalName').value;
+        const nameInput = document.getElementById('contactName');
+        const name = nameInput.value.trim();
+        
+        const phonesInput = document.getElementById('contactPhones');
+        const phones = phonesInput.value.split(',').map(s=>s.trim()).filter(s=>s);
+
+        const emailsInput = document.getElementById('contactEmails');
+        const emails = emailsInput.value.split(',').map(s=>s.trim()).filter(s=>s);
+
+        const birthdayInput = document.getElementById('contactBirthday');
+        const birthday = birthdayInput.value.trim();
+
+        const tagsInput = document.getElementById('contactTags');
+        const tags = tagsInput.value.split(',').map(s=>s.trim()).filter(s=>s);
+
+        const notes = document.getElementById('contactNotes').value.split(',').map(s=>s.trim()).filter(s=>s);
+
+        const payload = { name, phones, emails, birthday, tags, notes };
+        
+        if (originalName) {
+            fetch(`/api/contacts/${encodeURIComponent(originalName)}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(res => res.json()).then(data => {
+                if (data.status === 'success') { 
+                    contactModal.style.display='none'; 
+                    loadContacts(); 
+                }
+                else {
+                    const errType = notifier.interpretBackendError(data.message);
+                    setInlineError('contactName', 'error-general', notifier.getMessage(errType));
+                }
+            }).catch(err => {
+                setInlineError('contactName', 'error-general', notifier.getMessage('error'));
+            });
+        } else {
+            fetch(`/api/contacts`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            }).then(res => res.json()).then(data => {
+                if (data.status === 'success') {
+                    fetch(`/api/contacts/${encodeURIComponent(name)}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }).then(() => {
+                        contactModal.style.display='none'; 
+                        loadContacts();
+                    });
+                } else {
+                     const errType = notifier.interpretBackendError(data.message);
+                     setInlineError('contactName', 'error-general', notifier.getMessage(errType));
+                }
+            }).catch(err => {
+                setInlineError('contactName', 'error-general', notifier.getMessage('error'));
+            });
+        }
+    }
+
+    function deleteContact(name) {
+        fetch(`/api/contacts/${encodeURIComponent(name)}`, {
+            method: 'DELETE'
+        }).then(res => res.json()).then(data => {
+            if (data.status === 'success') { 
+                loadContacts(); 
+            } else { 
+                showConfirm('Error Deleting', notifier.getMessage(notifier.interpretBackendError(data.message)), true);
+            }
+        });
+    }
+
+    function escapeHtml(unsafe) {
+        return (unsafe || '').toString()
+             .replace(/&/g, "&amp;")
+             .replace(/</g, "&lt;")
+             .replace(/>/g, "&gt;")
+             .replace(/"/g, "&quot;")
+             .replace(/'/g, "&#039;");
+    }
+
+    function checkWelcomeModal() {
+        const username = localStorage.getItem('addressBookUsername');
+        if (!username) {
+            const welcomeModal = document.getElementById('welcomeModal');
+            const saveBtn = document.getElementById('saveWelcomeBtn');
+            const nameInput = document.getElementById('welcomeName');
+            
+            welcomeModal.style.display = 'block';
+            nameInput.focus();
+            
+            saveBtn.addEventListener('click', () => {
+                const val = nameInput.value.trim();
+                if (val) {
+                    localStorage.setItem('addressBookUsername', val);
+                    welcomeModal.style.display = 'none';
+                    // Inline success handled without alerts
+                } else {
+                    nameInput.classList.add('input-invalid');
+                }
+            });
+            nameInput.addEventListener('keydown', (e) => {
+                if(e.key === 'Enter') saveBtn.click();
+            });
+            nameInput.addEventListener('input', () => nameInput.classList.remove('input-invalid'));
+        }
+    }
+});

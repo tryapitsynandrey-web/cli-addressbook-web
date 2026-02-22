@@ -1,0 +1,126 @@
+from typing import List, Dict, Optional
+from src.domain.models import Record, AddressBook, Phone, Email, Birthday, Tag, Note
+from src.persistence.storage import StorageBackend
+from src.persistence.json_storage import JSONStorage
+from src.persistence.csv_storage import CSVStorage
+from src.persistence.pkl_storage import PickleStorage
+from src.persistence.yaml_storage import YAMLStorage
+from src.persistence.sqlite_storage import SQLiteStorage
+import os
+
+class AddressBookService:
+    def __init__(self):
+        self.book = AddressBook()
+        
+        # Instantiate 5 required format synced backends
+        self.backends = {
+            "json": JSONStorage("data/data.json"),
+            "csv": CSVStorage("data/data.csv"),
+            "pkl": PickleStorage("data/data.pkl"),
+            "yaml": YAMLStorage("data/data.yaml"),
+            "sqlite": SQLiteStorage("data/data.sqlite")
+        }
+        
+        self._load_initial_data()
+
+    def _load_initial_data(self):
+        # We use JSON as the primary read source of truth to seed memory, 
+        # but all 5 backends will be written to concurrently afterwards.
+        # If no JSON exists, we'll try reading sequentially until one works.
+        records = []
+        for backend in self.backends.values():
+            records = backend.load()
+            if records:
+                break
+                
+        self.book.set_records(records)
+        
+        # Immediately sync back to ensure all 5 exist if we booted from just 1
+        self._save_all()
+
+    def _save_all(self):
+        records = self.book.get_all()
+        for backend in self.backends.values():
+            backend.save(records)
+
+    def get_all_records(self) -> List[dict]:
+        return [r.to_dict() for r in self.book.get_all()]
+
+    def search_records(self, query: str) -> List[dict]:
+        return [r.to_dict() for r in self.book.search(query)]
+
+    def sort_records(self, by: str) -> List[dict]:
+        return [r.to_dict() for r in self.book.sort(by)]
+
+    def get_record(self, name: str) -> Optional[Dict[str, Any]]:
+        record = self.book.find(name)
+        return record.to_dict() if record else None
+
+    def add_record(self, name: str) -> dict:
+        record = Record(name)
+        self.book.add_record(record)
+        self._save_all()
+        return record.to_dict()
+
+    def delete_record(self, name: str) -> None:
+        self.book.delete_record(name)
+        self._save_all()
+
+    def update_record(self, old_name: str, new_name: str, phones: List[str], emails: List[str], birthday: str, tags: List[str], notes: List[str]) -> None:
+        record = self.book.find(old_name)
+        if not record:
+            raise ValueError(f"Contact {old_name} not found.")
+
+        # If name changed, we need to ensure it doesn't collide
+        if old_name.lower() != new_name.lower() and self.book.find(new_name):
+            raise ValueError(f"Contact {new_name} already exists.")
+
+        record.name = new_name
+        record.phones = []
+        record.emails = []
+        record.clear_birthday()
+        record.tags = []
+        record.notes = []
+
+        for p in phones:
+            record.add_phone(Phone(p))
+        for e in emails:
+            record.add_email(Email(e))
+        if birthday:
+            record.set_birthday(Birthday(birthday))
+        for t in tags:
+            record.add_tag(Tag(t))
+        for n in notes:
+            record.add_note(Note(n))
+
+        self._save_all()
+
+    def import_data(self, backend: StorageBackend) -> int:
+        imported_records = backend.load()
+        added_count = 0
+        for r in imported_records:
+            existing = self.book.find(r.name)
+            if existing:
+                # Merge logic: Add new phones, emails, tags
+                for p in r.phones:
+                    existing.add_phone(p)
+                for e in r.emails:
+                    existing.add_email(e)
+                for t in r.tags:
+                    existing.add_tag(t)
+                for n in r.notes:
+                    existing.add_note(n)
+                # Overwrite birthday if new one exists
+                if r.birthday:
+                    existing.set_birthday(r.birthday)
+            else:
+                self.book.add_record(r)
+                added_count += 1
+        self._save_all()
+        return added_count
+
+    def export_data(self, backend: StorageBackend) -> None:
+        # Since all 5 backends are live-synced, an 'export' is just 
+        # serving the physical file out of the data dir.
+        # But this function is kept for parity and future abstraction.
+        backend.save(self.book.get_all())
