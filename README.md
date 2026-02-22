@@ -1,55 +1,59 @@
-# Address Book
+# Address Book App
 
-A clean, minimal, and professional Address Book application designed for personal use.
+A clean, modern, single-page Address Book application designed for personal productivity and professional portfolios. 
 
 ## Overview
-This application allows you to manage your personal contacts effectively. It provides a clean, single-page browser-based interface to add, view, edit, and delete contacts. Each contact can maintain multiple phone numbers, email addresses, a birthday, tags, and notes.
+This application allows you to manage personal contacts seamlessly. It features a complete Vanilla HTML/CSS/JS frontend (no heavyweight frameworks) communicating with a hardened Python Flask API backend. 
+
+Key architectural components:
+- **Clean Architecture**: Domain models, Service coordination, and Persistence logic are perfectly abstracted. 
+- **Real-Time Input Validation**: Every keystroke validates against RFC-standard rules for International Phone numbers, Emails, and valid Birthdays before hitting the backend.
+- **Micro-Interactions & UX**: A beautiful Slate/Indigo styling palette with slide-in Toast notifications and zero-blocking error alerts.
 
 ## Installation
 
 ### Prerequisites
-- Python 3.8 or higher
-- Git (optional, for cloning the repository)
+- Python 3.8+
+- Git
 
-### Steps
-1. Clone the repository or download the source code:
+### Quickstart
+1. Clone the repository:
    ```bash
    git clone https://github.com/yourusername/address-book.git
    cd address-book
    ```
 
-2. Create and activate a virtual environment (recommended):
+2. Create and activate a Virtual Environment (Recommended):
    ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows, use `venv\Scripts\activate`
+   python -m venv .venv
+   source .venv/bin/activate  # Windows: `.venv\Scripts\activate`
    ```
 
-3. Install the required dependencies:
+3. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
-## How to Run
-The application is run as a lightweight local web server. The browser is the only user interface.
+4. Run the project from the root directory:
+   ```bash
+   python app.py
+   ```
 
-To start the application, run:
-```bash
-python app.py
-```
+5. Open your browser to `http://127.0.0.1:5000/`.
 
-Once running, the application will provide a URL (usually `http://127.0.0.1:5000/`). Open this URL in any modern web browser to access your Address Book.
+## Data Storage & Parity
+The application guarantees your data persists flawlessly by simultaneously streaming all actions (Create, Read, Update, Delete) to **five** synced formats locally inside an auto-generated `data/` directory:
 
-## Data Storage
-The application persists your contact data locally in the `data/` directory. By default, it stores all data in a plain-text file named `data.json`.
+1. `data.json`
+2. `data.csv`
+3. `data.pkl` (Pickle)
+4. `data.yaml`
+5. `data.sqlite`
 
-Because the storage layer is decoupled, the application also natively supports loading and saving your data in CSV (`data.csv`) and Python Pickle (`data.pkl`) formats when using the Import and Export capabilities.
+## Reliable Import / Export
+- **Export**: Instantly download your current Address Book state as a generated JSON, CSV, PKL, YAML, or raw SQLite database file directly from your interface.
+- **Import via Drag-and-Drop**: Safely drop an existing data file directly onto the interface. Contacts are organically merged, automatically appended, and instantly re-synced to all 5 backend storage instances with absolute data safety.
 
-## Import and Export
-You can seamlessly backup and restore your contacts using the Import and Export buttons on the interface.
-
-- **Export**: Downloads a file in JSON, CSV, or Pickle format directly to your computer.
-- **Import**: Reads from a `data/data.json`, `data/data.csv`, or `data/data.pkl` file in the project folder and merges any new contacts into your current Address Book incrementally.
-
-## Known Limitations
-- **Single-User Local App**: This application is designed to be run locally by a single user. It does not contain user authentication or robust concurrency protections for multiple simultaneous users.
-- **No Cloud Sync**: Data is stored strictly on your local disk. If you wish to back up your data, you must manually export your contacts to a secure location.
+## Keyboard Shortcuts
+- `Ctrl + K`: Automatically jump to the real-time search bar.
+- `Escape`: Quickly close out of active Edit or Import Modals safely.
