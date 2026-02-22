@@ -1,4 +1,5 @@
-- birthday: '1950-12-04'
+- age_next: 76
+  birthday: '1950-12-04'
   days_to_birthday: 285
   emails:
   - aaron.208@protonmail.com
@@ -6,76 +7,91 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380638847546'
   tags:
   - colleague
-- birthday: '1955-12-21'
+- age_next: 71
+  birthday: '1955-12-21'
   days_to_birthday: 302
   emails:
   - aaron.lewis.144@hotmail.com
   name: Aaron Lewis
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380964354821'
   tags:
   - school mate
-- birthday: '1942-07-22'
+- age_next: 84
+  birthday: '1942-07-22'
   days_to_birthday: 150
   emails:
   - abigail.222@bluewin.ch
   name: Abigail
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380998329145'
   tags:
   - vip
-- birthday: '1998-06-24'
+- age_next: 28
+  birthday: '1998-06-24'
   days_to_birthday: 122
   emails:
   - abigail.brown.147@mail.com
   name: Abigail Brown
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380911055844'
   tags:
   - gaming buddy
-- birthday: '2006-12-10'
+- age_next: 20
+  birthday: '2006-12-10'
   days_to_birthday: 291
   emails:
   - alexander.323@pm.me
   name: Alexander
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380894238984'
   tags: []
-- birthday: '1951-04-22'
+- age_next: 75
+  birthday: '1951-04-22'
   days_to_birthday: 59
   emails:
   - alexander.sanchez.188@icloud.com
   name: Alexander Sanchez
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380738851027'
   tags:
   - client
-- birthday: '1968-10-30'
+- age_next: 58
+  birthday: '1968-10-30'
   days_to_birthday: 250
   emails:
   - alice.234@mail.com
   name: Alice
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380956920459'
   tags:
   - colleague
-- birthday: '1956-06-08'
+- age_next: 70
+  birthday: '1956-06-08'
   days_to_birthday: 106
   emails:
   - alice.flores.134@mail.com
@@ -83,274 +99,326 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380669399263'
   tags:
   - football team
-- birthday: '1952-01-26'
+- age_next: 75
+  birthday: '1952-01-26'
   days_to_birthday: 338
   emails:
   - alice.rivera.149@mail.com
   name: Alice Rivera
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380991222515'
   tags:
   - neighbor
-- birthday: '1983-03-09'
+- age_next: 43
+  birthday: '1983-03-09'
   days_to_birthday: 15
   emails:
   - alice.scott.85@yahoo.com
   name: Alice Scott
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380988044798'
   tags:
   - colleague
-- birthday: '1972-10-27'
+- age_next: 54
+  birthday: '1972-10-27'
   days_to_birthday: 247
   emails:
   - alice.williams.111@web.de
   name: Alice Williams
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380673638161'
   tags:
   - colleague
-- birthday: '1973-03-19'
+- age_next: 53
+  birthday: '1973-03-19'
   days_to_birthday: 25
   emails:
   - amelia.238@icloud.com
   name: Amelia
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380678675943'
   tags:
   - gaming buddy
-- birthday: '1985-08-20'
+- age_next: 41
+  birthday: '1985-08-20'
   days_to_birthday: 179
   emails:
   - amelia.miller.57@ukr.net
   name: Amelia Miller
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380987775837'
   tags:
   - friend
-- birthday: '1999-07-02'
+- age_next: 27
+  birthday: '1999-07-02'
   days_to_birthday: 130
   emails:
   - amelia.moore.178@mail.com
   name: Amelia Moore
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380892540519'
   tags:
   - tennis club
-- birthday: '1978-01-05'
+- age_next: 49
+  birthday: '1978-01-05'
   days_to_birthday: 317
   emails:
   - amelia.wright.9@aol.com
   name: Amelia Wright
   notes:
   - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
+  - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
   phones:
   - '+380973071989'
   tags:
   - cigar club
-- birthday: '1945-10-28'
+- age_next: 81
+  birthday: '1945-10-28'
   days_to_birthday: 248
   emails:
   - andrew.265@msn.com
   name: Andrew
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380961505152'
   tags:
   - school mate
-- birthday: '1993-06-22'
+- age_next: 33
+  birthday: '1993-06-22'
   days_to_birthday: 120
   emails:
   - andrew.adams.54@hey.com
   name: Andrew Adams
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380936969183'
   tags:
   - school mate
-- birthday: '1957-05-11'
+- age_next: 69
+  birthday: '1957-05-11'
   days_to_birthday: 78
   emails:
   - andrew.davis.22@pm.me
   name: Andrew Davis
   notes:
   - Prefers single malt scotch, especially Lagavulin 16. Strong dislike for gin.
+  - Prefers single malt scotch
+  - especially Lagavulin 16. Strong dislike for gin.
   phones:
   - '+380502461338'
   tags:
   - gym
-- birthday: '1953-06-05'
+- age_next: 73
+  birthday: '1953-06-05'
   days_to_birthday: 103
   emails:
   - andrew.evans.16@fastmail.com
   name: Andrew Evans
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380911128598'
   tags:
   - vip
-- birthday: '1970-07-28'
+- age_next: 56
+  birthday: '1970-07-28'
   days_to_birthday: 156
   emails:
   - andrew.lee.69@orange.fr
   name: Andrew Lee
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380913170722'
   tags:
   - football team
-- birthday: '1969-08-02'
+- age_next: 57
+  birthday: '1969-08-02'
   days_to_birthday: 161
   emails:
   - andrew.miller.121@inbox.com
   name: Andrew Miller
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380965355125'
   tags:
   - family
-- birthday: '1995-01-02'
+- age_next: 32
+  birthday: '1995-01-02'
   days_to_birthday: 314
   emails:
   - andrew.white.109@protonmail.com
   name: Andrew White
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380895081786'
   tags:
   - work
-- birthday: '1981-02-05'
+- age_next: 46
+  birthday: '1981-02-05'
   days_to_birthday: 348
   emails:
   - aria.244@gmail.com
   name: Aria
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380963908745'
   tags:
   - colleague
-- birthday: '1950-02-22'
+- age_next: 76
+  birthday: '1950-02-22'
   days_to_birthday: 0
   emails:
   - aria.lee.77@outlook.com
   name: Aria Lee
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380967599417'
   tags:
   - vip
-- birthday: '1949-10-31'
+- age_next: 77
+  birthday: '1949-10-31'
   days_to_birthday: 251
   emails:
   - aria.nguyen.172@gmail.com
   name: Aria Nguyen
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380931128026'
   tags:
   - vip
-- birthday: '1960-07-30'
+- age_next: 66
+  birthday: '1960-07-30'
   days_to_birthday: 158
   emails:
   - aria.wilson.12@hotmail.com
   name: Aria Wilson
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380915539951'
   tags:
   - colleague
-- birthday: '1972-01-03'
+- age_next: 55
+  birthday: '1972-01-03'
   days_to_birthday: 315
   emails:
   - aria.wright.35@ukr.net
   name: Aria Wright
   notes:
   - Avid Stephen King reader and collector. Owns a first edition of The Shining.
+  - Avid Stephen King reader and collector. Owns a first edition of The Shining.
   phones:
   - '+380918463978'
   tags:
   - family
-- birthday: '1974-08-31'
+- age_next: 52
+  birthday: '1974-08-31'
   days_to_birthday: 190
   emails:
   - ava.311@live.com
   name: Ava
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380635689780'
   tags: []
-- birthday: '1977-11-20'
+- age_next: 49
+  birthday: '1977-11-20'
   days_to_birthday: 271
   emails:
   - ava.rivera.122@fastmail.com
   name: Ava Rivera
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380679064330'
   tags:
   - cigar club
-- birthday: '1980-12-20'
+- age_next: 46
+  birthday: '1980-12-20'
   days_to_birthday: 301
   emails:
   - benjamin.247@outlook.com
   name: Benjamin
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380930974985'
   tags:
   - client
-- birthday: '1947-05-27'
+- age_next: 79
+  birthday: '1947-05-27'
   days_to_birthday: 94
   emails:
   - benjamin.campbell.138@gmail.com
   name: Benjamin Campbell
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380958588996'
   tags:
   - vip
-- birthday: '1958-05-14'
+- age_next: 68
+  birthday: '1958-05-14'
   days_to_birthday: 81
   emails:
   - benjamin.edwards.117@outlook.com
   name: Benjamin Edwards
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380930219365'
   tags:
   - gaming buddy
-- birthday: '1961-11-25'
+- age_next: 65
+  birthday: '1961-11-25'
   days_to_birthday: 276
   emails:
   - benjamin.evans.162@live.com
@@ -358,22 +426,27 @@
   notes:
   - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
     with recipes.
+  - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
+    with recipes.
   phones:
   - '+380908608212'
   tags:
   - gym
-- birthday: '1969-01-20'
+- age_next: 58
+  birthday: '1969-01-20'
   days_to_birthday: 332
   emails:
   - benjamin.lewis.139@web.de
   name: Benjamin Lewis
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380688443582'
   tags:
   - work
-- birthday: '1941-03-31'
+- age_next: 85
+  birthday: '1941-03-31'
   days_to_birthday: 37
   emails:
   - benjamin.turner.179@msn.com
@@ -381,22 +454,27 @@
   notes:
   - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
     Nolan.
+  - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
+    Nolan.
   phones:
   - '+380978352748'
   tags:
   - work
-- birthday: '2001-04-20'
+- age_next: 25
+  birthday: '2001-04-20'
   days_to_birthday: 57
   emails:
   - benjamin.walker.52@zoho.com
   name: Benjamin Walker
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380684962268'
   tags:
   - work
-- birthday: '1996-07-22'
+- age_next: 30
+  birthday: '1996-07-22'
   days_to_birthday: 150
   emails:
   - aerga@gmail.com
@@ -405,79 +483,93 @@
   notes:
   - 5 usa
   - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
+  - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
   phones:
   - '+380952788737'
   - '+380660422384'
   tags:
   - work
   - school mate
-- birthday: '2006-03-16'
+- age_next: 20
+  birthday: '2006-03-16'
   days_to_birthday: 22
   emails:
   - bob.baker.81@zoho.com
   name: Bob Baker
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380914937797'
   tags:
   - gaming buddy
-- birthday: '1990-04-30'
+- age_next: 36
+  birthday: '1990-04-30'
   days_to_birthday: 67
   emails:
   - caleb.263@live.com
   name: Caleb
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380961749091'
   tags:
   - gym
-- birthday: '1995-11-11'
+- age_next: 31
+  birthday: '1995-11-11'
   days_to_birthday: 262
   emails:
   - caleb.lopez.19@yahoo.com
   name: Caleb Lopez
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380943332158'
   tags:
   - book club
-- birthday: '1960-05-10'
+- age_next: 66
+  birthday: '1960-05-10'
   days_to_birthday: 77
   emails:
   - caleb.taylor.80@aol.com
   name: Caleb Taylor
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380903383629'
   tags:
   - cigar club
-- birthday: '1994-12-17'
+- age_next: 32
+  birthday: '1994-12-17'
   days_to_birthday: 298
   emails:
   - charlie.rodriguez.86@outlook.com
   name: Charlie Rodriguez
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380965041629'
   tags:
   - colleague
-- birthday: '1958-01-30'
+- age_next: 69
+  birthday: '1958-01-30'
   days_to_birthday: 342
   emails:
   - charlie.sanchez.129@protonmail.com
   name: Charlie Sanchez
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380953566710'
   tags:
   - gaming buddy
-- birthday: '1981-09-21'
+- age_next: 45
+  birthday: '1981-09-21'
   days_to_birthday: 211
   emails:
   - charlie.thomas.152@web.de
@@ -485,207 +577,247 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380952990600'
   tags:
   - neighbor
-- birthday: '1940-07-02'
+- age_next: 86
+  birthday: '1940-07-02'
   days_to_birthday: 130
   emails:
   - christopher.336@icloud.com
   name: Christopher
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380943740768'
   tags: []
-- birthday: '1963-02-08'
+- age_next: 64
+  birthday: '1963-02-08'
   days_to_birthday: 351
   emails:
   - christopher.baker.87@mail.com
   name: Christopher Baker
   notes:
   - Favorite color is azure blue. Loves 80s synth-pop, especially Depeche Mode.
+  - Favorite color is azure blue. Loves 80s synth-pop
+  - especially Depeche Mode.
   phones:
   - '+380935686528'
   tags:
   - gaming buddy
-- birthday: '1962-06-07'
+- age_next: 64
+  birthday: '1962-06-07'
   days_to_birthday: 105
   emails:
   - christopher.nelson.132@hey.com
   name: Christopher Nelson
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380631438171'
   tags:
   - gym
-- birthday: '1958-10-22'
+- age_next: 68
+  birthday: '1958-10-22'
   days_to_birthday: 242
   emails:
   - daniel.216@hotmail.com
   name: Daniel
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380921834101'
   tags:
   - neighbor
-- birthday: '1964-08-07'
+- age_next: 62
+  birthday: '1964-08-07'
   days_to_birthday: 166
   emails:
   - daniel.adams.55@hey.com
   name: Daniel Adams
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380970891965'
   tags:
   - vip
-- birthday: '1967-02-02'
+- age_next: 60
+  birthday: '1967-02-02'
   days_to_birthday: 345
   emails:
   - daniel.green.118@hey.com
   name: Daniel Green
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380685317123'
   tags:
   - tennis club
-- birthday: '1993-06-26'
+- age_next: 33
+  birthday: '1993-06-26'
   days_to_birthday: 124
   emails:
   - daniel.king.141@pm.me
   name: Daniel King
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380932819267'
   tags:
   - book club
-- birthday: '1977-02-28'
+- age_next: 49
+  birthday: '1977-02-28'
   days_to_birthday: 6
   emails:
   - daniel.moore.32@yandex.com
   name: Daniel Moore
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380639960028'
   tags:
   - school mate
-- birthday: '1987-02-19'
+- age_next: 40
+  birthday: '1987-02-19'
   days_to_birthday: 362
   emails:
   - daniel.wilson.176@mail.com
   name: Daniel Wilson
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380909151212'
   tags:
   - client
-- birthday: '1950-07-17'
+- age_next: 76
+  birthday: '1950-07-17'
   days_to_birthday: 145
   emails:
   - david.209@msn.com
   name: David
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380970086637'
   tags:
   - neighbor
-- birthday: '1953-04-05'
+- age_next: 73
+  birthday: '1953-04-05'
   days_to_birthday: 42
   emails:
   - david.ramirez.48@gmail.com
   name: David Ramirez
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380989517592'
   tags:
   - cigar club
-- birthday: '1982-02-16'
+- age_next: 45
+  birthday: '1982-02-16'
   days_to_birthday: 359
   emails:
   - dylan.226@fastmail.com
   name: Dylan
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380987896850'
   tags:
   - friend
-- birthday: '2005-07-07'
+- age_next: 21
+  birthday: '2005-07-07'
   days_to_birthday: 135
   emails:
   - dylan.carter.59@proton.me
   name: Dylan Carter
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380503574023'
   tags:
   - football team
-- birthday: '1981-06-09'
+- age_next: 45
+  birthday: '1981-06-09'
   days_to_birthday: 107
   emails:
   - dylan.parker.58@live.com
   name: Dylan Parker
   notes:
   - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
+  - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
   phones:
   - '+380941147436'
   tags:
   - cigar club
-- birthday: '1981-11-18'
+- age_next: 45
+  birthday: '1981-11-18'
   days_to_birthday: 269
   emails:
   - elijah.314@orange.fr
   name: Elijah
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380906294096'
   tags: []
-- birthday: '1957-04-01'
+- age_next: 69
+  birthday: '1957-04-01'
   days_to_birthday: 38
   emails:
   - elijah.jones.93@zoho.com
   name: Elijah Jones
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380896545057'
   tags:
   - friend
-- birthday: '1967-01-20'
+- age_next: 60
+  birthday: '1967-01-20'
   days_to_birthday: 332
   emails:
   - elijah.nelson.2@ukr.net
   name: Elijah Nelson
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380506824124'
   tags:
   - client
-- birthday: '1956-04-13'
+- age_next: 70
+  birthday: '1956-04-13'
   days_to_birthday: 50
   emails:
   - ella.224@ukr.net
   name: Ella
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380667733770'
   tags:
   - football team
-- birthday: '2000-06-22'
+- age_next: 26
+  birthday: '2000-06-22'
   days_to_birthday: 120
   emails:
   - emily.245@bluewin.ch
@@ -693,77 +825,92 @@
   notes:
   - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
     Nolan.
+  - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
+    Nolan.
   phones:
   - '+380660744881'
   tags:
   - colleague
-- birthday: '1960-05-08'
+- age_next: 66
+  birthday: '1960-05-08'
   days_to_birthday: 75
   emails:
   - emily.allen.75@aol.com
   name: Emily Allen
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380950038526'
   tags:
   - friend
-- birthday: '1991-03-17'
+- age_next: 35
+  birthday: '1991-03-17'
   days_to_birthday: 23
   emails:
   - emily.baker.3@orange.fr
   name: Emily Baker
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380731817190'
   tags:
   - neighbor
-- birthday: '1963-06-23'
+- age_next: 63
+  birthday: '1963-06-23'
   days_to_birthday: 121
   emails:
   - emily.carter.36@bluewin.ch
   name: Emily Carter
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380507826485'
   tags:
   - colleague
-- birthday: '1990-05-25'
+- age_next: 36
+  birthday: '1990-05-25'
   days_to_birthday: 92
   emails:
   - emily.gonzalez.104@icloud.com
   name: Emily Gonzalez
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380896465011'
   tags:
   - book club
-- birthday: '1975-11-06'
+- age_next: 51
+  birthday: '1975-11-06'
   days_to_birthday: 257
   emails:
   - emily.nguyen.143@aol.com
   name: Emily Nguyen
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380923492972'
   tags:
   - tennis club
-- birthday: '1961-11-23'
+- age_next: 65
+  birthday: '1961-11-23'
   days_to_birthday: 274
   emails:
   - emily.white.25@hey.com
   name: Emily White
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380637111835'
   tags:
   - cigar club
-- birthday: '1960-10-06'
+- age_next: 66
+  birthday: '1960-10-06'
   days_to_birthday: 226
   emails:
   - emma.cruz.7@outlook.com
@@ -771,66 +918,79 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380906718480'
   tags:
   - cigar club
-- birthday: '1993-08-23'
+- age_next: 33
+  birthday: '1993-08-23'
   days_to_birthday: 182
   emails:
   - emma.diaz.62@icloud.com
   name: Emma Diaz
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380958747176'
   tags:
   - tennis club
-- birthday: '2005-04-28'
+- age_next: 21
+  birthday: '2005-04-28'
   days_to_birthday: 65
   emails:
   - emma.miller.1@orange.fr
   name: Emma Miller
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380956879386'
   tags:
   - colleague
-- birthday: '1968-02-25'
+- age_next: 58
+  birthday: '1968-02-25'
   days_to_birthday: 3
   emails:
   - ethan.225@fastmail.com
   name: Ethan
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380914608016'
   tags:
   - gaming buddy
-- birthday: '1958-06-29'
+- age_next: 68
+  birthday: '1958-06-29'
   days_to_birthday: 127
   emails:
   - ethan.allen.26@inbox.com
   name: Ethan Allen
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380737358216'
   tags:
   - gaming buddy
-- birthday: '1970-03-24'
+- age_next: 56
+  birthday: '1970-03-24'
   days_to_birthday: 30
   emails:
   - ethan.cruz.20@tutanota.com
   name: Ethan Cruz
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380998006681'
   tags:
   - gaming buddy
-- birthday: '1992-04-06'
+- age_next: 34
+  birthday: '1992-04-06'
   days_to_birthday: 43
   emails:
   - ethan.gonzalez.186@yandex.com
@@ -838,66 +998,80 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380953894600'
   tags:
   - book club
-- birthday: '1946-10-03'
+- age_next: 80
+  birthday: '1946-10-03'
   days_to_birthday: 223
   emails:
   - ethan.rodriguez.125@pm.me
   name: Ethan Rodriguez
   notes:
   - Favorite color is azure blue. Loves 80s synth-pop, especially Depeche Mode.
+  - Favorite color is azure blue. Loves 80s synth-pop
+  - especially Depeche Mode.
   phones:
   - '+380951081278'
   tags:
   - school mate
-- birthday: '1959-10-16'
+- age_next: 67
+  birthday: '1959-10-16'
   days_to_birthday: 236
   emails:
   - ethan.thomas.103@aol.com
   name: Ethan Thomas
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380738386965'
   tags:
   - client
-- birthday: '2005-10-19'
+- age_next: 21
+  birthday: '2005-10-19'
   days_to_birthday: 239
   emails:
   - eve.228@orange.fr
   name: Eve
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380917596584'
   tags:
   - school mate
-- birthday: '1964-08-31'
+- age_next: 62
+  birthday: '1964-08-31'
   days_to_birthday: 190
   emails:
   - eve.baker.14@pm.me
   name: Eve Baker
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380932281848'
   tags:
   - cigar club
-- birthday: '1991-04-16'
+- age_next: 35
+  birthday: '1991-04-16'
   days_to_birthday: 53
   emails:
   - eve.brown.15@yandex.com
   name: Eve Brown
   notes:
   - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
+  - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
   phones:
   - '+380998637479'
   tags:
   - work
-- birthday: '1991-04-13'
+- age_next: 35
+  birthday: '1991-04-13'
   days_to_birthday: 50
   emails:
   - eve.carter.98@protonmail.com
@@ -905,44 +1079,54 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380996082021'
   tags:
   - gaming buddy
-- birthday: '1960-02-13'
+- age_next: 67
+  birthday: '1960-02-13'
   days_to_birthday: 356
   emails:
   - evelyn.215@web.de
   name: Evelyn
   notes:
   - Favorite color is azure blue. Loves 80s synth-pop, especially Depeche Mode.
+  - Favorite color is azure blue. Loves 80s synth-pop
+  - especially Depeche Mode.
   phones:
   - '+380730074693'
   tags:
   - gaming buddy
-- birthday: '1949-07-18'
+- age_next: 77
+  birthday: '1949-07-18'
   days_to_birthday: 146
   emails:
   - evelyn.evans.107@protonmail.com
   name: Evelyn Evans
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380946087490'
   tags:
   - gym
-- birthday: '1988-07-30'
+- age_next: 38
+  birthday: '1988-07-30'
   days_to_birthday: 158
   emails:
   - evelyn.rivera.167@inbox.com
   name: Evelyn Rivera
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380677224846'
   tags:
   - gaming buddy
-- birthday: '1991-08-14'
+- age_next: 35
+  birthday: '1991-08-14'
   days_to_birthday: 173
   emails:
   - frank.248@fastmail.com
@@ -950,77 +1134,92 @@
   notes:
   - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
     Nolan.
+  - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
+    Nolan.
   phones:
   - '+380996156057'
   tags:
   - school mate
-- birthday: '1971-10-13'
+- age_next: 55
+  birthday: '1971-10-13'
   days_to_birthday: 233
   emails:
   - frank.garcia.166@ukr.net
   name: Frank Garcia
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380670617993'
   tags:
   - friend
-- birthday: '1977-09-27'
+- age_next: 49
+  birthday: '1977-09-27'
   days_to_birthday: 217
   emails:
   - frank.martinez.101@bluewin.ch
   name: Frank Martinez
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380983421311'
   tags:
   - gym
-- birthday: '1982-08-23'
+- age_next: 44
+  birthday: '1982-08-23'
   days_to_birthday: 182
   emails:
   - frank.robinson.194@live.com
   name: Frank Robinson
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380944427912'
   tags:
   - school mate
-- birthday: '1948-05-05'
+- age_next: 78
+  birthday: '1948-05-05'
   days_to_birthday: 72
   emails:
   - grace.269@gmail.com
   name: Grace
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380662906314'
   tags:
   - vip
-- birthday: '1952-11-24'
+- age_next: 74
+  birthday: '1952-11-24'
   days_to_birthday: 275
   emails:
   - grace.diaz.170@outlook.com
   name: Grace Diaz
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380965234832'
   tags:
   - friend
-- birthday: '2004-10-25'
+- age_next: 22
+  birthday: '2004-10-25'
   days_to_birthday: 245
   emails:
   - grace.evans.190@gmail.com
   name: Grace Evans
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380990519505'
   tags:
   - family
-- birthday: '1993-12-09'
+- age_next: 33
+  birthday: '1993-12-09'
   days_to_birthday: 290
   emails:
   - grace.garcia.39@fastmail.com
@@ -1028,54 +1227,65 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380668135903'
   tags:
   - gym
-- birthday: '1957-05-21'
+- age_next: 69
+  birthday: '1957-05-21'
   days_to_birthday: 88
   emails:
   - grace.miller.99@web.de
   name: Grace Miller
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380734582657'
   tags:
   - family
-- birthday: '1991-01-30'
+- age_next: 36
+  birthday: '1991-01-30'
   days_to_birthday: 342
   emails:
   - hannah.305@mail.com
   name: Hannah
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380509597108'
   tags: []
-- birthday: '1948-05-27'
+- age_next: 78
+  birthday: '1948-05-27'
   days_to_birthday: 94
   emails:
   - hannah.baker.185@mail.com
   name: Hannah Baker
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380987164654'
   tags:
   - gaming buddy
-- birthday: '1950-10-20'
+- age_next: 76
+  birthday: '1950-10-20'
   days_to_birthday: 240
   emails:
   - hannah.hill.124@fastmail.com
   name: Hannah Hill
   notes:
   - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
+  - Enjoys hiking in the Swiss Alps and has visited Zermatt multiple times.
   phones:
   - '+380971738909'
   tags:
   - football team
-- birthday: '1989-02-20'
+- age_next: 38
+  birthday: '1989-02-20'
   days_to_birthday: 363
   emails:
   - hannah.perez.88@yandex.com
@@ -1083,33 +1293,40 @@
   notes:
   - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
     Nolan.
+  - Enjoys psychological thrillers like Shutter Island and Inception. Big fan of Christopher
+    Nolan.
   phones:
   - '+380730321370'
   tags:
   - neighbor
-- birthday: '1944-07-13'
+- age_next: 82
+  birthday: '1944-07-13'
   days_to_birthday: 141
   emails:
   - hannah.taylor.195@live.com
   name: Hannah Taylor
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380947382850'
   tags:
   - gaming buddy
-- birthday: '1986-06-25'
+- age_next: 40
+  birthday: '1986-06-25'
   days_to_birthday: 123
   emails:
   - harper.clark.5@tutanota.com
   name: Harper Clark
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380904864045'
   tags:
   - school mate
-- birthday: '1944-12-31'
+- age_next: 82
+  birthday: '1944-12-31'
   days_to_birthday: 312
   emails:
   - harper.hernandez.50@zoho.com
@@ -1117,55 +1334,66 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380982604781'
   tags:
   - cigar club
-- birthday: '2004-06-11'
+- age_next: 22
+  birthday: '2004-06-11'
   days_to_birthday: 109
   emails:
   - harper.phillips.146@orange.fr
   name: Harper Phillips
   notes:
   - Avid Stephen King reader and collector. Owns a first edition of The Shining.
+  - Avid Stephen King reader and collector. Owns a first edition of The Shining.
   phones:
   - '+380941365724'
   tags:
   - colleague
-- birthday: '1999-03-04'
+- age_next: 27
+  birthday: '1999-03-04'
   days_to_birthday: 10
   emails:
   - harper.white.79@proton.me
   name: Harper White
   notes:
   - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
+  - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
   phones:
   - '+380959024260'
   tags:
   - book club
-- birthday: '1946-09-04'
+- age_next: 80
+  birthday: '1946-09-04'
   days_to_birthday: 194
   emails:
   - henry.250@msn.com
   name: Henry
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380921385523'
   tags:
   - book club
-- birthday: '1963-11-22'
+- age_next: 63
+  birthday: '1963-11-22'
   days_to_birthday: 273
   emails:
   - isaac.282@outlook.com
   name: Isaac
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380933778632'
   tags:
   - neighbor
-- birthday: '1953-05-25'
+- age_next: 73
+  birthday: '1953-05-25'
   days_to_birthday: 92
   emails:
   - isaac.lopez.71@gmail.com
@@ -1173,65 +1401,79 @@
   notes:
   - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
     with recipes.
+  - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
+    with recipes.
   phones:
   - '+380506030708'
   tags:
   - vip
-- birthday: '1962-01-01'
+- age_next: 65
+  birthday: '1962-01-01'
   days_to_birthday: 313
   emails:
   - isabella.321@live.com
   name: Isabella
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380739741623'
   tags: []
-- birthday: '1959-03-20'
+- age_next: 67
+  birthday: '1959-03-20'
   days_to_birthday: 26
   emails:
   - isabella.anderson.90@live.com
   name: Isabella Anderson
   notes:
   - Prefers single malt scotch, especially Lagavulin 16. Strong dislike for gin.
+  - Prefers single malt scotch
+  - especially Lagavulin 16. Strong dislike for gin.
   phones:
   - '+380985570739'
   tags:
   - work
-- birthday: '1984-07-06'
+- age_next: 42
+  birthday: '1984-07-06'
   days_to_birthday: 134
   emails:
   - isabella.davis.136@live.com
   name: Isabella Davis
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380933329013'
   tags:
   - colleague
-- birthday: '1978-05-31'
+- age_next: 48
+  birthday: '1978-05-31'
   days_to_birthday: 98
   emails:
   - isabella.moore.159@icloud.com
   name: Isabella Moore
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380939494194'
   tags:
   - colleague
-- birthday: '1978-12-03'
+- age_next: 48
+  birthday: '1978-12-03'
   days_to_birthday: 284
   emails:
   - isabella.williams.119@mail.com
   name: Isabella Williams
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380667758463'
   tags:
   - colleague
-- birthday: '1986-12-05'
+- age_next: 40
+  birthday: '1986-12-05'
   days_to_birthday: 286
   emails:
   - ivan.367@zoho.com
@@ -1240,270 +1482,320 @@
   phones:
   - '+380679986315'
   tags: []
-- birthday: '1948-11-18'
+- age_next: 78
+  birthday: '1948-11-18'
   days_to_birthday: 269
   emails:
   - ivan.roberts.8@proton.me
   name: Ivan Roberts
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380915666739'
   tags:
   - neighbor
-- birthday: '1957-01-21'
+- age_next: 70
+  birthday: '1957-01-21'
   days_to_birthday: 333
   emails:
   - ivan.scott.153@proton.me
   name: Ivan Scott
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380990027178'
   tags:
   - gym
-- birthday: '2000-03-05'
+- age_next: 26
+  birthday: '2000-03-05'
   days_to_birthday: 11
   emails:
   - jack.200@bluewin.ch
   name: Jack
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380896651732'
   tags:
   - family
-- birthday: '2007-01-06'
+- age_next: 20
+  birthday: '2007-01-06'
   days_to_birthday: 318
   emails:
   - jack.hall.155@web.de
   name: Jack Hall
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380937460851'
   tags:
   - friend
-- birthday: '1968-08-10'
+- age_next: 58
+  birthday: '1968-08-10'
   days_to_birthday: 169
   emails:
   - jack.robinson.60@inbox.com
   name: Jack Robinson
   notes:
   - Favorite color is azure blue. Loves 80s synth-pop, especially Depeche Mode.
+  - Favorite color is azure blue. Loves 80s synth-pop
+  - especially Depeche Mode.
   phones:
   - '+380911240149'
   tags:
   - client
-- birthday: '1989-03-27'
+- age_next: 37
+  birthday: '1989-03-27'
   days_to_birthday: 33
   emails:
   - jacob.317@hey.com
   name: Jacob
   notes:
   - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
+  - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
   phones:
   - '+380681336708'
   tags: []
-- birthday: '1992-02-08'
+- age_next: 35
+  birthday: '1992-02-08'
   days_to_birthday: 351
   emails:
   - jacob.sanchez.180@yahoo.com
   name: Jacob Sanchez
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380631588344'
   tags:
   - school mate
-- birthday: '2002-03-22'
+- age_next: 24
+  birthday: '2002-03-22'
   days_to_birthday: 28
   emails:
   - james.276@msn.com
   name: James
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380688219054'
   tags:
   - friend
-- birthday: '1964-11-26'
+- age_next: 62
+  birthday: '1964-11-26'
   days_to_birthday: 277
   emails:
   - james.cruz.53@inbox.com
   name: James Cruz
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380900100925'
   tags:
   - friend
-- birthday: '1995-07-14'
+- age_next: 31
+  birthday: '1995-07-14'
   days_to_birthday: 142
   emails:
   - james.lee.158@inbox.com
   name: James Lee
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380921211743'
   tags:
   - client
-- birthday: '1983-10-01'
+- age_next: 43
+  birthday: '1983-10-01'
   days_to_birthday: 221
   emails:
   - james.robinson.96@mail.com
   name: James Robinson
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380997815950'
   tags:
   - family
-- birthday: '1998-08-06'
+- age_next: 28
+  birthday: '1998-08-06'
   days_to_birthday: 165
   emails:
   - jane.205@orange.fr
   name: Jane
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380913241460'
   tags:
   - football team
-- birthday: '1951-05-18'
+- age_next: 75
+  birthday: '1951-05-18'
   days_to_birthday: 85
   emails:
   - jane.adams.102@fastmail.com
   name: Jane Adams
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380940828071'
   tags:
   - client
-- birthday: '1952-09-11'
+- age_next: 74
+  birthday: '1952-09-11'
   days_to_birthday: 201
   emails:
   - jane.gomez.140@hotmail.com
   name: Jane Gomez
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380684164833'
   tags:
   - client
-- birthday: '1952-03-24'
+- age_next: 74
+  birthday: '1952-03-24'
   days_to_birthday: 30
   emails:
   - jane.hall.43@orange.fr
   name: Jane Hall
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380505734496'
   tags:
   - football team
-- birthday: '1942-02-18'
+- age_next: 85
+  birthday: '1942-02-18'
   days_to_birthday: 361
   emails:
   - jane.thomas.197@bluewin.ch
   name: Jane Thomas
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380994548549'
   tags:
   - colleague
-- birthday: '1981-05-14'
+- age_next: 45
+  birthday: '1981-05-14'
   days_to_birthday: 81
   emails:
   - john.257@orange.fr
   name: John
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380907309792'
   tags:
   - tennis club
-- birthday: '2006-10-16'
+- age_next: 20
+  birthday: '2006-10-16'
   days_to_birthday: 236
   emails:
   - john.cruz.18@yandex.com
   name: John Cruz
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380911725436'
   tags:
   - client
-- birthday: '1954-06-03'
+- age_next: 72
+  birthday: '1954-06-03'
   days_to_birthday: 101
   emails:
   - joseph.212@outlook.com
   name: Joseph
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380977872866'
   tags:
   - client
-- birthday: '1990-05-04'
+- age_next: 36
+  birthday: '1990-05-04'
   days_to_birthday: 71
   emails:
   - joseph.brown.145@yandex.com
   name: Joseph Brown
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380967929306'
   tags:
   - work
-- birthday: '1991-01-10'
+- age_next: 36
+  birthday: '1991-01-10'
   days_to_birthday: 322
   emails:
   - joshua.219@hotmail.com
   name: Joshua
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380971150344'
   tags:
   - neighbor
-- birthday: '1980-09-29'
+- age_next: 46
+  birthday: '1980-09-29'
   days_to_birthday: 219
   emails:
   - joshua.martinez.123@orange.fr
   name: Joshua Martinez
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380962556081'
   tags:
   - cigar club
-- birthday: '1942-01-29'
+- age_next: 85
+  birthday: '1942-01-29'
   days_to_birthday: 341
   emails:
   - joshua.moore.27@protonmail.com
   name: Joshua Moore
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380632055214'
   tags:
   - gym
-- birthday: '1980-06-26'
+- age_next: 46
+  birthday: '1980-06-26'
   days_to_birthday: 124
   emails:
   - joshua.parker.113@live.com
   name: Joshua Parker
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380913074235'
   tags:
   - client
-- birthday: '1951-09-06'
+- age_next: 75
+  birthday: '1951-09-06'
   days_to_birthday: 196
   emails:
   - julian.398@gmx.com
@@ -1512,29 +1804,34 @@
   phones:
   - '+380630420626'
   tags: []
-- birthday: '1958-08-30'
+- age_next: 68
+  birthday: '1958-08-30'
   days_to_birthday: 189
   emails:
   - julian.martinez.92@inbox.com
   name: Julian Martinez
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380504402073'
   tags:
   - client
-- birthday: '1960-04-14'
+- age_next: 66
+  birthday: '1960-04-14'
   days_to_birthday: 51
   emails:
   - julian.rivera.82@gmail.com
   name: Julian Rivera
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380632178714'
   tags:
   - colleague
-- birthday: '2000-07-31'
+- age_next: 26
+  birthday: '2000-07-31'
   days_to_birthday: 159
   emails:
   - kathy.267@gmail.com
@@ -1542,33 +1839,41 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380893427512'
   tags:
   - book club
-- birthday: '2005-09-02'
+- age_next: 21
+  birthday: '2005-09-02'
   days_to_birthday: 192
   emails:
   - kathy.campbell.187@proton.me
   name: Kathy Campbell
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380671534087'
   tags:
   - gym
-- birthday: '2002-11-15'
+- age_next: 24
+  birthday: '2002-11-15'
   days_to_birthday: 266
   emails:
   - kathy.harris.156@inbox.com
   name: Kathy Harris
   notes:
   - Prefers single malt scotch, especially Lagavulin 16. Strong dislike for gin.
+  - Prefers single malt scotch
+  - especially Lagavulin 16. Strong dislike for gin.
   phones:
   - '+380672059600'
   tags:
   - colleague
-- birthday: '1987-05-11'
+- age_next: 39
+  birthday: '1987-05-11'
   days_to_birthday: 78
   emails:
   - leo.350@ukr.net
@@ -1577,7 +1882,8 @@
   phones:
   - '+380638036026'
   tags: []
-- birthday: '1976-07-09'
+- age_next: 50
+  birthday: '1976-07-09'
   days_to_birthday: 137
   emails:
   - leo.baker.21@hey.com
@@ -1585,22 +1891,27 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380987090263'
   tags:
   - family
-- birthday: '1984-10-07'
+- age_next: 42
+  birthday: '1984-10-07'
   days_to_birthday: 227
   emails:
   - leo.carter.45@zoho.com
   name: Leo Carter
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380949290037'
   tags:
   - book club
-- birthday: '1972-02-10'
+- age_next: 55
+  birthday: '1972-02-10'
   days_to_birthday: 353
   emails:
   - leo.king.106@inbox.com
@@ -1608,142 +1919,170 @@
   notes:
   - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
     with recipes.
+  - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
+    with recipes.
   phones:
   - '+380927328731'
   tags:
   - family
-- birthday: '1952-08-08'
+- age_next: 74
+  birthday: '1952-08-08'
   days_to_birthday: 167
   emails:
   - leo.moore.184@tutanota.com
   name: Leo Moore
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380991444608'
   tags:
   - gaming buddy
-- birthday: '1946-04-10'
+- age_next: 80
+  birthday: '1946-04-10'
   days_to_birthday: 47
   emails:
   - leo.parker.29@bluewin.ch
   name: Leo Parker
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380937143224'
   tags:
   - gym
-- birthday: '1961-04-22'
+- age_next: 65
+  birthday: '1961-04-22'
   days_to_birthday: 59
   emails:
   - liam.346@ukr.net
   name: Liam
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380681678232'
   tags: []
-- birthday: '1987-07-07'
+- age_next: 39
+  birthday: '1987-07-07'
   days_to_birthday: 135
   emails:
   - liam.cruz.154@gmail.com
   name: Liam Cruz
   notes:
   - Favorite color is azure blue. Loves 80s synth-pop, especially Depeche Mode.
+  - Favorite color is azure blue. Loves 80s synth-pop
+  - especially Depeche Mode.
   phones:
   - '+380968799308'
   tags:
   - family
-- birthday: '1953-04-09'
+- age_next: 73
+  birthday: '1953-04-09'
   days_to_birthday: 46
   emails:
   - logan.220@proton.me
   name: Logan
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380732161638'
   tags:
   - school mate
-- birthday: '2000-12-25'
+- age_next: 26
+  birthday: '2000-12-25'
   days_to_birthday: 306
   emails:
   - logan.hernandez.95@fastmail.com
   name: Logan Hernandez
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380506771530'
   tags:
   - book club
-- birthday: '1966-04-08'
+- age_next: 60
+  birthday: '1966-04-08'
   days_to_birthday: 45
   emails:
   - logan.smith.40@gmx.com
   name: Logan Smith
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380972260684'
   tags:
   - tennis club
-- birthday: '1957-04-15'
+- age_next: 69
+  birthday: '1957-04-15'
   days_to_birthday: 52
   emails:
   - logan.thomas.173@orange.fr
   name: Logan Thomas
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380987679682'
   tags:
   - friend
-- birthday: '1983-06-05'
+- age_next: 43
+  birthday: '1983-06-05'
   days_to_birthday: 103
   emails:
   - lucas.213@live.com
   name: Lucas
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380686256724'
   tags:
   - gaming buddy
-- birthday: '1979-01-25'
+- age_next: 48
+  birthday: '1979-01-25'
   days_to_birthday: 337
   emails:
   - lucas.evans.127@protonmail.com
   name: Lucas Evans
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380895865353'
   tags:
   - work
-- birthday: '1976-08-28'
+- age_next: 50
+  birthday: '1976-08-28'
   days_to_birthday: 187
   emails:
   - lucas.thomas.174@pm.me
   name: Lucas Thomas
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380963471682'
   tags:
   - school mate
-- birthday: '2007-09-04'
+- age_next: 19
+  birthday: '2007-09-04'
   days_to_birthday: 194
   emails:
   - lucas.wright.191@yandex.com
   name: Lucas Wright
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380735648968'
   tags:
   - cigar club
-- birthday: '1948-06-09'
+- age_next: 78
+  birthday: '1948-06-09'
   days_to_birthday: 107
   emails:
   - mason.352@mail.com
@@ -1752,7 +2091,8 @@
   phones:
   - '+380986629723'
   tags: []
-- birthday: '1955-07-23'
+- age_next: 71
+  birthday: '1955-07-23'
   days_to_birthday: 151
   emails:
   - mason.flores.100@inbox.com
@@ -1760,297 +2100,353 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380901577976'
   tags:
   - colleague
-- birthday: '2002-10-25'
+- age_next: 24
+  birthday: '2002-10-25'
   days_to_birthday: 245
   emails:
   - mason.martin.148@outlook.com
   name: Mason Martin
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380945689992'
   tags:
   - gym
-- birthday: '1975-10-20'
+- age_next: 51
+  birthday: '1975-10-20'
   days_to_birthday: 240
   emails:
   - mason.miller.112@inbox.com
   name: Mason Miller
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380683039249'
   tags:
   - work
-- birthday: '1941-09-10'
+- age_next: 85
+  birthday: '1941-09-10'
   days_to_birthday: 200
   emails:
   - mason.parker.31@aol.com
   name: Mason Parker
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380974520337'
   tags:
   - family
-- birthday: '1945-08-09'
+- age_next: 81
+  birthday: '1945-08-09'
   days_to_birthday: 168
   emails:
   - mason.rivera.189@outlook.com
   name: Mason Rivera
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380926172663'
   tags:
   - work
-- birthday: '1959-09-08'
+- age_next: 67
+  birthday: '1959-09-08'
   days_to_birthday: 198
   emails:
   - mason.williams.165@zoho.com
   name: Mason Williams
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380672284756'
   tags:
   - school mate
-- birthday: '1961-07-29'
+- age_next: 65
+  birthday: '1961-07-29'
   days_to_birthday: 157
   emails:
   - matthew.292@yahoo.com
   name: Matthew
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380939153251'
   tags:
   - vip
-- birthday: '1967-11-19'
+- age_next: 59
+  birthday: '1967-11-19'
   days_to_birthday: 270
   emails:
   - matthew.anderson.161@hotmail.com
   name: Matthew Anderson
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380995725974'
   tags:
   - cigar club
-- birthday: '1958-05-18'
+- age_next: 68
+  birthday: '1958-05-18'
   days_to_birthday: 85
   emails:
   - matthew.jackson.105@outlook.com
   name: Matthew Jackson
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380925097369'
   tags:
   - client
-- birthday: '1969-01-11'
+- age_next: 58
+  birthday: '1969-01-11'
   days_to_birthday: 323
   emails:
   - matthew.johnson.23@icloud.com
   name: Matthew Johnson
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380735369190'
   tags:
   - neighbor
-- birthday: '1960-05-27'
+- age_next: 66
+  birthday: '1960-05-27'
   days_to_birthday: 94
   emails:
   - matthew.lopez.56@bluewin.ch
   name: Matthew Lopez
   notes:
   - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
+  - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
   phones:
   - '+380999091958'
   tags:
   - work
-- birthday: '1954-09-07'
+- age_next: 72
+  birthday: '1954-09-07'
   days_to_birthday: 197
   emails:
   - mia.201@tutanota.com
   name: Mia
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380500703419'
   tags:
   - work
-- birthday: '2002-04-24'
+- age_next: 24
+  birthday: '2002-04-24'
   days_to_birthday: 61
   emails:
   - mia.phillips.41@bluewin.ch
   name: Mia Phillips
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380969423022'
   tags:
   - book club
-- birthday: '2000-06-01'
+- age_next: 26
+  birthday: '2000-06-01'
   days_to_birthday: 99
   emails:
   - mia.turner.131@yahoo.com
   name: Mia Turner
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380957296108'
   tags:
   - football team
-- birthday: '1956-07-08'
+- age_next: 70
+  birthday: '1956-07-08'
   days_to_birthday: 136
   emails:
   - michael.203@zoho.com
   name: Michael
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380929541012'
   tags:
   - school mate
-- birthday: '1991-05-03'
+- age_next: 35
+  birthday: '1991-05-03'
   days_to_birthday: 70
   emails:
   - michael.diaz.37@pm.me
   name: Michael Diaz
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380916348642'
   tags:
   - family
-- birthday: '1963-06-13'
+- age_next: 63
+  birthday: '1963-06-13'
   days_to_birthday: 111
   emails:
   - michael.edwards.38@gmx.com
   name: Michael Edwards
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380500250302'
   tags:
   - neighbor
-- birthday: '1981-07-11'
+- age_next: 45
+  birthday: '1981-07-11'
   days_to_birthday: 139
   emails:
   - michael.evans.28@msn.com
   name: Michael Evans
   notes:
   - Favorite color is azure blue. Loves 80s synth-pop, especially Depeche Mode.
+  - Favorite color is azure blue. Loves 80s synth-pop
+  - especially Depeche Mode.
   phones:
   - '+380958187310'
   tags:
   - book club
-- birthday: '1941-02-26'
+- age_next: 85
+  birthday: '1941-02-26'
   days_to_birthday: 4
   emails:
   - michael.martin.64@proton.me
   name: Michael Martin
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380944450469'
   tags:
   - school mate
-- birthday: '1990-02-16'
+- age_next: 37
+  birthday: '1990-02-16'
   days_to_birthday: 359
   emails:
   - mike.206@ukr.net
   name: Mike
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380738492444'
   tags:
   - client
-- birthday: '1972-02-08'
+- age_next: 55
+  birthday: '1972-02-08'
   days_to_birthday: 351
   emails:
   - mike.brown.17@hotmail.com
   name: Mike Brown
   notes:
   - Avid Stephen King reader and collector. Owns a first edition of The Shining.
+  - Avid Stephen King reader and collector. Owns a first edition of The Shining.
   phones:
   - '+380969609960'
   tags:
   - family
-- birthday: '1965-08-17'
+- age_next: 61
+  birthday: '1965-08-17'
   days_to_birthday: 176
   emails:
   - mike.wilson.120@bluewin.ch
   name: Mike Wilson
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380737855719'
   tags:
   - colleague
-- birthday: '1946-03-26'
+- age_next: 80
+  birthday: '1946-03-26'
   days_to_birthday: 32
   emails:
   - nathan.232@aol.com
   name: Nathan
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380734930208'
   tags:
   - vip
-- birthday: '1985-04-17'
+- age_next: 41
+  birthday: '1985-04-17'
   days_to_birthday: 54
   emails:
   - nathan.mitchell.196@web.de
   name: Nathan Mitchell
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380996105819'
   tags:
   - gym
-- birthday: '1962-08-09'
+- age_next: 64
+  birthday: '1962-08-09'
   days_to_birthday: 168
   emails:
   - nathan.parker.30@yahoo.com
   name: Nathan Parker
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380675536046'
   tags:
   - neighbor
-- birthday: '1979-04-08'
+- age_next: 47
+  birthday: '1979-04-08'
   days_to_birthday: 45
   emails:
   - nina.270@proton.me
   name: Nina
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380668567815'
   tags:
   - school mate
-- birthday: '1956-05-14'
+- age_next: 70
+  birthday: '1956-05-14'
   days_to_birthday: 81
   emails:
   - nina.martin.157@aol.com
   name: Nina Martin
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380994244588'
   tags:
   - vip
-- birthday: '1997-04-06'
+- age_next: 29
+  birthday: '1997-04-06'
   days_to_birthday: 43
   emails:
   - noah.364@web.de
@@ -2059,7 +2455,8 @@
   phones:
   - '+380661564490'
   tags: []
-- birthday: '1985-03-07'
+- age_next: 41
+  birthday: '1985-03-07'
   days_to_birthday: 13
   emails:
   - noah.lewis.6@inbox.com
@@ -2067,55 +2464,66 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380502895673'
   tags:
   - colleague
-- birthday: '1985-05-25'
+- age_next: 41
+  birthday: '1985-05-25'
   days_to_birthday: 92
   emails:
   - noah.scott.199@gmail.com
   name: Noah Scott
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380945045418'
   tags:
   - football team
-- birthday: '1979-06-29'
+- age_next: 47
+  birthday: '1979-06-29'
   days_to_birthday: 127
   emails:
   - oliver.283@zoho.com
   name: Oliver
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380894429717'
   tags:
   - football team
-- birthday: '1968-10-18'
+- age_next: 58
+  birthday: '1968-10-18'
   days_to_birthday: 238
   emails:
   - oliver.nguyen.133@fastmail.com
   name: Oliver Nguyen
   notes:
   - Avid Stephen King reader and collector. Owns a first edition of The Shining.
+  - Avid Stephen King reader and collector. Owns a first edition of The Shining.
   phones:
   - '+380665306641'
   tags:
   - tennis club
-- birthday: '1954-07-29'
+- age_next: 72
+  birthday: '1954-07-29'
   days_to_birthday: 157
   emails:
   - olivia.300@gmx.com
   name: Olivia
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380630019333'
   tags:
   - work
-- birthday: '1983-12-09'
+- age_next: 43
+  birthday: '1983-12-09'
   days_to_birthday: 290
   emails:
   - olivia.brown.66@live.com
@@ -2123,44 +2531,53 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380922581502'
   tags:
   - gym
-- birthday: '1987-11-27'
+- age_next: 39
+  birthday: '1987-11-27'
   days_to_birthday: 278
   emails:
   - olivia.moore.49@hey.com
   name: Olivia Moore
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380949954710'
   tags:
   - school mate
-- birthday: '1979-02-19'
+- age_next: 48
+  birthday: '1979-02-19'
   days_to_birthday: 362
   emails:
   - oscar.253@hotmail.com
   name: Oscar
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380972966394'
   tags:
   - cigar club
-- birthday: '1986-10-07'
+- age_next: 40
+  birthday: '1986-10-07'
   days_to_birthday: 227
   emails:
   - oscar.smith.193@mail.com
   name: Oscar Smith
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380962018612'
   tags:
   - work
-- birthday: '1961-05-18'
+- age_next: 65
+  birthday: '1961-05-18'
   days_to_birthday: 85
   emails:
   - paul.adams.63@live.com
@@ -2168,110 +2585,132 @@
   notes:
   - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
     with recipes.
+  - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
+    with recipes.
   phones:
   - '+380677780219'
   tags:
   - tennis club
-- birthday: '1963-01-18'
+- age_next: 64
+  birthday: '1963-01-18'
   days_to_birthday: 330
   emails:
   - paul.allen.128@outlook.com
   name: Paul Allen
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380959420775'
   tags:
   - family
-- birthday: '1953-12-03'
+- age_next: 73
+  birthday: '1953-12-03'
   days_to_birthday: 284
   emails:
   - paul.harris.198@tutanota.com
   name: Paul Harris
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380666291688'
   tags:
   - gaming buddy
-- birthday: '1958-07-07'
+- age_next: 68
+  birthday: '1958-07-07'
   days_to_birthday: 135
   emails:
   - paul.martin.33@web.de
   name: Paul Martin
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380962084684'
   tags:
   - family
-- birthday: '1946-12-07'
+- age_next: 80
+  birthday: '1946-12-07'
   days_to_birthday: 288
   emails:
   - quinn.240@hey.com
   name: Quinn
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380924129978'
   tags:
   - work
-- birthday: '1999-03-13'
+- age_next: 27
+  birthday: '1999-03-13'
   days_to_birthday: 19
   emails:
   - quinn.young.42@yahoo.com
   name: Quinn Young
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380507098834'
   tags:
   - cigar club
-- birthday: '1954-01-29'
+- age_next: 73
+  birthday: '1954-01-29'
   days_to_birthday: 341
   emails:
   - rose.baker.47@fastmail.com
   name: Rose Baker
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380735707680'
   tags:
   - gym
-- birthday: '1970-11-22'
+- age_next: 56
+  birthday: '1970-11-22'
   days_to_birthday: 273
   emails:
   - rose.scott.13@pm.me
   name: Rose Scott
   notes:
   - Prefers single malt scotch, especially Lagavulin 16. Strong dislike for gin.
+  - Prefers single malt scotch
+  - especially Lagavulin 16. Strong dislike for gin.
   phones:
   - '+380919728912'
   tags:
   - football team
-- birthday: '1951-07-02'
+- age_next: 75
+  birthday: '1951-07-02'
   days_to_birthday: 130
   emails:
   - rose.taylor.46@outlook.com
   name: Rose Taylor
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380916669674'
   tags:
   - neighbor
-- birthday: '1976-03-05'
+- age_next: 50
+  birthday: '1976-03-05'
   days_to_birthday: 11
   emails:
   - ryan.290@gmx.com
   name: Ryan
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380940884913'
   tags:
   - cigar club
-- birthday: '1999-07-14'
+- age_next: 27
+  birthday: '1999-07-14'
   days_to_birthday: 142
   emails:
   - ryan.baker.70@bluewin.ch
@@ -2279,44 +2718,53 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380927771963'
   tags:
   - cigar club
-- birthday: '1948-08-29'
+- age_next: 78
+  birthday: '1948-08-29'
   days_to_birthday: 188
   emails:
   - ryan.rodriguez.24@outlook.com
   name: Ryan Rodriguez
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380965194774'
   tags:
   - family
-- birthday: '1988-04-18'
+- age_next: 38
+  birthday: '1988-04-18'
   days_to_birthday: 55
   emails:
   - samuel.256@hotmail.com
   name: Samuel
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380731560487'
   tags:
   - tennis club
-- birthday: '1978-10-22'
+- age_next: 48
+  birthday: '1978-10-22'
   days_to_birthday: 242
   emails:
   - samuel.green.192@msn.com
   name: Samuel Green
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380733484332'
   tags:
   - work
-- birthday: '1982-03-26'
+- age_next: 44
+  birthday: '1982-03-26'
   days_to_birthday: 32
   emails:
   - samuel.torres.151@tutanota.com
@@ -2324,132 +2772,159 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380910941891'
   tags:
   - football team
-- birthday: '1955-03-15'
+- age_next: 71
+  birthday: '1955-03-15'
   days_to_birthday: 21
   emails:
   - scarlett.293@mail.com
   name: Scarlett
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380943882727'
   tags:
   - book club
-- birthday: '1981-12-24'
+- age_next: 45
+  birthday: '1981-12-24'
   days_to_birthday: 305
   emails:
   - scarlett.campbell.73@proton.me
   name: Scarlett Campbell
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380992836824'
   tags:
   - friend
-- birthday: '1954-09-09'
+- age_next: 72
+  birthday: '1954-09-09'
   days_to_birthday: 199
   emails:
   - scarlett.green.72@gmx.com
   name: Scarlett Green
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380685750813'
   tags:
   - tennis club
-- birthday: '1941-03-20'
+- age_next: 85
+  birthday: '1941-03-20'
   days_to_birthday: 26
   emails:
   - scarlett.hall.74@zoho.com
   name: Scarlett Hall
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380912027487'
   tags:
   - neighbor
-- birthday: '2007-09-25'
+- age_next: 19
+  birthday: '2007-09-25'
   days_to_birthday: 215
   emails:
   - scarlett.parker.51@icloud.com
   name: Scarlett Parker
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380670496419'
   tags:
   - colleague
-- birthday: '1957-02-05'
+- age_next: 70
+  birthday: '1957-02-05'
   days_to_birthday: 348
   emails:
   - sebastian.202@outlook.com
   name: Sebastian
   notes:
   - Favorite color is azure blue. Loves 80s synth-pop, especially Depeche Mode.
+  - Favorite color is azure blue. Loves 80s synth-pop
+  - especially Depeche Mode.
   phones:
   - '+380734151253'
   tags:
   - gaming buddy
-- birthday: '1975-10-11'
+- age_next: 51
+  birthday: '1975-10-11'
   days_to_birthday: 231
   emails:
   - sebastian.robinson.163@tutanota.com
   name: Sebastian Robinson
   notes:
   - Prefers single malt scotch, especially Lagavulin 16. Strong dislike for gin.
+  - Prefers single malt scotch
+  - especially Lagavulin 16. Strong dislike for gin.
   phones:
   - '+380503066444'
   tags:
   - school mate
-- birthday: '1993-08-16'
+- age_next: 33
+  birthday: '1993-08-16'
   days_to_birthday: 175
   emails:
   - sebastian.sanchez.150@mail.com
   name: Sebastian Sanchez
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380908160717'
   tags:
   - client
-- birthday: '2001-03-24'
+- age_next: 25
+  birthday: '2001-03-24'
   days_to_birthday: 30
   emails:
   - sebastian.thomas.65@live.com
   name: Sebastian Thomas
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380733998510'
   tags:
   - family
-- birthday: '1944-04-09'
+- age_next: 82
+  birthday: '1944-04-09'
   days_to_birthday: 46
   emails:
   - sophia.211@icloud.com
   name: Sophia
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380926358573'
   tags:
   - colleague
-- birthday: '1948-07-03'
+- age_next: 78
+  birthday: '1948-07-03'
   days_to_birthday: 131
   emails:
   - sophia.evans.110@proton.me
   name: Sophia Evans
   notes:
   - Meeting next week.
+  - Meeting next week.
   phones:
   - '+380945422530'
   tags:
   - gaming buddy
-- birthday: '1963-12-24'
+- age_next: 63
+  birthday: '1963-12-24'
   days_to_birthday: 305
   emails:
   - sophia.williams.83@pm.me
@@ -2457,22 +2932,27 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380971346303'
   tags:
   - vip
-- birthday: '1947-03-30'
+- age_next: 79
+  birthday: '1947-03-30'
   days_to_birthday: 36
   emails:
   - steve.266@gmail.com
   name: Steve
   notes:
   - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
+  - Passionate about gardening and growing exotic orchids. Maintains a small greenhouse.
   phones:
   - '+380937468943'
   tags:
   - work
-- birthday: '1971-02-28'
+- age_next: 55
+  birthday: '1971-02-28'
   days_to_birthday: 6
   emails:
   - steve.harris.116@yahoo.com
@@ -2480,33 +2960,40 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380906874673'
   tags:
   - tennis club
-- birthday: '1959-08-29'
+- age_next: 67
+  birthday: '1959-08-29'
   days_to_birthday: 188
   emails:
   - steve.robinson.84@icloud.com
   name: Steve Robinson
   notes:
   - owe him $5.
+  - owe him $5.
   phones:
   - '+380736645962'
   tags:
   - work
-- birthday: '1942-11-17'
+- age_next: 84
+  birthday: '1942-11-17'
   days_to_birthday: 268
   emails:
   - steve.torres.94@pm.me
   name: Steve Torres
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380895780374'
   tags:
   - family
-- birthday: '1955-08-26'
+- age_next: 71
+  birthday: '1955-08-26'
   days_to_birthday: 185
   emails:
   - tom.358@bluewin.ch
@@ -2515,106 +3002,125 @@
   phones:
   - '+380948776956'
   tags: []
-- birthday: '1997-10-20'
+- age_next: 29
+  birthday: '1997-10-20'
   days_to_birthday: 240
   emails:
   - tom.garcia.183@icloud.com
   name: Tom Garcia
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380955835485'
   tags:
   - work
-- birthday: '1993-09-21'
+- age_next: 33
+  birthday: '1993-09-21'
   days_to_birthday: 211
   emails:
   - tom.nguyen.115@tutanota.com
   name: Tom Nguyen
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380953962733'
   tags:
   - school mate
-- birthday: '1997-04-28'
+- age_next: 29
+  birthday: '1997-04-28'
   days_to_birthday: 65
   emails:
   - uma.223@hey.com
   name: Uma
   notes:
   - Sent invoice.
+  - Sent invoice.
   phones:
   - '+380927707100'
   tags:
   - friend
-- birthday: '2002-05-24'
+- age_next: 24
+  birthday: '2002-05-24'
   days_to_birthday: 91
   emails:
   - uma.baker.135@gmx.com
   name: Uma Baker
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380730033849'
   tags:
   - gaming buddy
-- birthday: '2000-12-28'
+- age_next: 26
+  birthday: '2000-12-28'
   days_to_birthday: 309
   emails:
   - uma.gomez.34@gmx.com
   name: Uma Gomez
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380932733685'
   tags:
   - friend
-- birthday: '1944-04-01'
+- age_next: 82
+  birthday: '1944-04-01'
   days_to_birthday: 38
   emails:
   - uma.lopez.10@live.com
   name: Uma Lopez
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380906085370'
   tags:
   - client
-- birthday: '1992-05-24'
+- age_next: 34
+  birthday: '1992-05-24'
   days_to_birthday: 91
   emails:
   - uma.wilson.175@zoho.com
   name: Uma Wilson
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380662387656'
   tags:
   - gaming buddy
-- birthday: '1966-02-07'
+- age_next: 61
+  birthday: '1966-02-07'
   days_to_birthday: 350
   emails:
   - victor.221@inbox.com
   name: Victor
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380913859636'
   tags:
   - client
-- birthday: '1952-11-19'
+- age_next: 74
+  birthday: '1952-11-19'
   days_to_birthday: 270
   emails:
   - victor.hill.0@bluewin.ch
   name: Victor Hill
   notes:
   - Avid Stephen King reader and collector. Owns a first edition of The Shining.
+  - Avid Stephen King reader and collector. Owns a first edition of The Shining.
   phones:
   - '+380934838841'
   tags:
   - colleague
-- birthday: '1979-01-25'
+- age_next: 48
+  birthday: '1979-01-25'
   days_to_birthday: 337
   emails:
   - victor.smith.11@ukr.net
@@ -2622,33 +3128,40 @@
   notes:
   - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
     with recipes.
+  - Loves Italian cuisine and makes homemade pasta regularly. Enjoys experimenting
+    with recipes.
   phones:
   - '+380929982151'
   tags:
   - family
-- birthday: '1948-11-21'
+- age_next: 78
+  birthday: '1948-11-21'
   days_to_birthday: 272
   emails:
   - victor.torres.142@proton.me
   name: Victor Torres
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380736001010'
   tags:
   - gym
-- birthday: '1946-03-08'
+- age_next: 80
+  birthday: '1946-03-08'
   days_to_birthday: 14
   emails:
   - victoria.231@gmail.com
   name: Victoria
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380938275015'
   tags:
   - client
-- birthday: '1945-02-11'
+- age_next: 82
+  birthday: '1945-02-11'
   days_to_birthday: 354
   emails:
   - victoria.gonzalez.168@fastmail.com
@@ -2656,132 +3169,157 @@
   notes:
   - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
     work.
+  - Dedicated Beatles fan who listens only on vinyl. Considers Abbey Road their best
+    work.
   phones:
   - '+380978773755'
   tags:
   - work
-- birthday: '1959-03-29'
+- age_next: 67
+  birthday: '1959-03-29'
   days_to_birthday: 35
   emails:
   - victoria.lopez.160@bluewin.ch
   name: Victoria Lopez
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380903383989'
   tags:
   - work
-- birthday: '1965-10-04'
+- age_next: 61
+  birthday: '1965-10-04'
   days_to_birthday: 224
   emails:
   - victoria.moore.67@tutanota.com
   name: Victoria Moore
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380981054223'
   tags:
   - vip
-- birthday: '1970-05-25'
+- age_next: 56
+  birthday: '1970-05-25'
   days_to_birthday: 92
   emails:
   - victoria.rivera.76@yahoo.com
   name: Victoria Rivera
   notes:
   - New phone number.
+  - New phone number.
   phones:
   - '+380966921136'
   tags:
   - tennis club
-- birthday: '1993-11-15'
+- age_next: 33
+  birthday: '1993-11-15'
   days_to_birthday: 266
   emails:
   - wendy.259@inbox.com
   name: Wendy
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380961736975'
   tags:
   - tennis club
-- birthday: '1946-01-06'
+- age_next: 81
+  birthday: '1946-01-06'
   days_to_birthday: 318
   emails:
   - wendy.gonzalez.4@tutanota.com
   name: Wendy Gonzalez
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380895023083'
   tags:
   - gym
-- birthday: '1958-08-05'
+- age_next: 68
+  birthday: '1958-08-05'
   days_to_birthday: 164
   emails:
   - wendy.king.130@msn.com
   name: Wendy King
   notes:
   - Don't forget birthday.
+  - Don't forget birthday.
   phones:
   - '+380500058967'
   tags:
   - football team
-- birthday: '1976-07-13'
+- age_next: 50
+  birthday: '1976-07-13'
   days_to_birthday: 141
   emails:
   - wendy.williams.182@gmail.com
   name: Wendy Williams
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380939755165'
   tags:
   - vip
-- birthday: '1974-07-18'
+- age_next: 52
+  birthday: '1974-07-18'
   days_to_birthday: 146
   emails:
   - william.254@live.com
   name: William
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380943249962'
   tags:
   - family
-- birthday: '1978-03-10'
+- age_next: 48
+  birthday: '1978-03-10'
   days_to_birthday: 16
   emails:
   - william.gomez.68@proton.me
   name: William Gomez
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380639528213'
   tags:
   - friend
-- birthday: '1942-10-29'
+- age_next: 84
+  birthday: '1942-10-29'
   days_to_birthday: 249
   emails:
   - william.lopez.44@inbox.com
   name: William Lopez
   notes:
   - Call back later.
+  - Call back later.
   phones:
   - '+380952075451'
   tags:
   - family
-- birthday: '1960-12-03'
+- age_next: 66
+  birthday: '1960-12-03'
   days_to_birthday: 284
   emails:
   - xander.214@zoho.com
   name: Xander
   notes:
   - Nice guy.
+  - Nice guy.
   phones:
   - '+380893428479'
   tags:
   - gaming buddy
-- birthday: '2004-06-15'
+- age_next: 22
+  birthday: '2004-06-15'
   days_to_birthday: 113
   emails:
   - xander.allen.114@icloud.com
@@ -2789,60 +3327,72 @@
   notes:
   - Collects vintage cameras from the 1960s, especially Leica models. Practices darkroom
     development.
+  - Collects vintage cameras from the 1960s
+  - especially Leica models. Practices darkroom development.
   phones:
   - '+380967825238'
   tags:
   - vip
-- birthday: '1988-05-18'
+- age_next: 38
+  birthday: '1988-05-18'
   days_to_birthday: 85
   emails:
   - xander.nelson.89@live.com
   name: Xander Nelson
   notes:
   - Discuss project.
+  - Discuss project.
   phones:
   - '+380936408329'
   tags:
   - cigar club
-- birthday: '1992-12-02'
+- age_next: 34
+  birthday: '1992-12-02'
   days_to_birthday: 283
   emails:
   - yara.210@gmx.com
   name: Yara
   notes:
   - Needs updated contract.
+  - Needs updated contract.
   phones:
   - '+380923112705'
   tags:
   - gaming buddy
-- birthday: '1997-01-07'
+- age_next: 30
+  birthday: '1997-01-07'
   days_to_birthday: 319
   emails:
   - zack.204@icloud.com
   name: Zack
   notes:
   - Passionate about specialty coffee and roasts Ethiopian beans at home.
+  - Passionate about specialty coffee and roasts Ethiopian beans at home.
   phones:
   - '+380631716033'
   tags:
   - football team
-- birthday: '1993-02-13'
+- age_next: 34
+  birthday: '1993-02-13'
   days_to_birthday: 356
   emails:
   - zack.roberts.91@proton.me
   name: Zack Roberts
   notes:
   - Met at conference.
+  - Met at conference.
   phones:
   - '+380631289519'
   tags:
   - vip
-- birthday: '1944-04-22'
+- age_next: 82
+  birthday: '1944-04-22'
   days_to_birthday: 59
   emails:
   - zack.turner.61@msn.com
   name: Zack Turner
   notes:
+  - owe him $5.
   - owe him $5.
   phones:
   - '+380897661893'

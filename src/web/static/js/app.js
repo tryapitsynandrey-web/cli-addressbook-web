@@ -75,10 +75,23 @@ document.addEventListener('DOMContentLoaded', () => {
         'Phones': { required: false, split: true, regex: /^\+(380\d{9}|1\d{10}|44\d{10}|[34]\d{8,14})$/, msgType: 'phone' },
         'Emails': { required: false, split: true, regex: /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]{2,24}$/, msgType: 'email' },
         'Birthday': { required: false, custom: (val) => {
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
-            const dateObj = new Date(val);
-            if (isNaN(dateObj) || dateObj.getFullYear() < 1900 || dateObj > new Date()) return false;
-            return true;
+            // Accept DD.MM.YYYY, DD/MM/YYYY, or YYYY-MM-DD
+            const fmts = [
+                { re: /^(\d{2})\.(\d{2})\.(\d{4})$/, d: 1, m: 2, y: 3 },
+                { re: /^(\d{2})\/(\d{2})\/(\d{4})$/, d: 1, m: 2, y: 3 },
+                { re: /^(\d{4})-(\d{2})-(\d{2})$/, y: 1, m: 2, d: 3 },
+            ];
+            for (const f of fmts) {
+                const m = val.match(f.re);
+                if (m) {
+                    const yr = parseInt(m[f.y]), mo = parseInt(m[f.m]), dy = parseInt(m[f.d]);
+                    const dt = new Date(yr, mo - 1, dy);
+                    if (isNaN(dt) || yr < 1900 || dt > new Date()) return false;
+                    if (dt.getFullYear() !== yr || dt.getMonth() !== mo - 1 || dt.getDate() !== dy) return false;
+                    return true;
+                }
+            }
+            return false;
         }, msgType: 'birthday' },
         'Tags': { required: false, split: true, regex: /^[A-Za-z0-9\s\-]+$/, msgType: 'language' },
         'Notes': { required: false, split: true, regex: /^[A-Za-z0-9\s\-\.,!?\'\"()]+$/, msgType: 'language' }
@@ -239,20 +252,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     dragDropZone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        dragDropZone.style.borderColor = '#3730A3';
-        dragDropZone.style.background = '#eef2ff';
+        dragDropZone.style.borderColor = 'var(--primary)';
+        dragDropZone.style.background = 'var(--primary-glow)';
     });
 
     dragDropZone.addEventListener('dragleave', (e) => {
         e.preventDefault();
-        dragDropZone.style.borderColor = '#ccc';
-        dragDropZone.style.background = '#fafafa';
+        dragDropZone.style.borderColor = 'var(--border)';
+        dragDropZone.style.background = 'transparent';
     });
 
     dragDropZone.addEventListener('drop', (e) => {
         e.preventDefault();
-        dragDropZone.style.borderColor = '#ccc';
-        dragDropZone.style.background = '#fafafa';
+        dragDropZone.style.borderColor = 'var(--border)';
+        dragDropZone.style.background = 'transparent';
         if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
             handleFileUpload(e.dataTransfer.files[0]);
         }
@@ -280,8 +293,8 @@ document.addEventListener('DOMContentLoaded', () => {
         importFileInput.value = '';
         importPreview.style.display = 'none';
         executeImportBtn.disabled = true;
-        dragDropZone.style.borderColor = '#ccc';
-        dragDropZone.style.background = '#fafafa';
+        dragDropZone.style.borderColor = 'var(--border)';
+        dragDropZone.style.background = 'transparent';
     }
 
     executeImportBtn.addEventListener('click', async () => {
@@ -308,7 +321,10 @@ document.addEventListener('DOMContentLoaded', () => {
             resetImportState();
             
             if(data.status === 'success') { 
-                const msg = `Import complete — ${data.imported} added, ${data.merged} merged, ${data.skipped} skipped.`;
+                let msg = `Import complete — ${data.imported} added, ${data.merged} merged, ${data.skipped} skipped.`;
+                if (data.warnings && data.warnings.length > 0) {
+                    msg += ` (${data.warnings.length} warning${data.warnings.length > 1 ? 's' : ''})`;
+                }
                 showToast(msg, 'success');
                 loadContacts();
             } else {
@@ -447,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td><strong>${escapeHtml(r.name)}</strong></td>
                 <td>${escapeHtml(r.phones.join(', ')) || '<span style="color:var(--text-muted)">—</span>'}</td>
                 <td>${escapeHtml(r.emails.join(', ')) || '<span style="color:var(--text-muted)">—</span>'}</td>
-                <td>${escapeHtml(r.birthday || '') || '<span style="color:var(--text-muted)">—</span>'}</td>
+                <td>${r.birthday ? formatDateDisplay(r.birthday) : '<span style="color:var(--text-muted)">—</span>'}</td>
                 <td>${bdayCell}</td>
                 <td class="cell-tags">${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') || '<span style="color:var(--text-muted)">—</span>'}</td>
                 <td class="cell-notes">${notesCell}</td>
@@ -484,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('contactName').value = record ? record.name : '';
         document.getElementById('contactPhones').value = record ? record.phones.join(', ') : '';
         document.getElementById('contactEmails').value = record ? record.emails.join(', ') : '';
-        document.getElementById('contactBirthday').value = record ? (record.birthday || '') : '';
+        document.getElementById('contactBirthday').value = record ? formatDateDisplay(record.birthday || '') : '';
         document.getElementById('contactTags').value = record ? record.tags.join(', ') : '';
         document.getElementById('contactNotes').value = record ? record.notes.join(', ') : '';
         
@@ -513,7 +529,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const emails = emailsInput.value.split(',').map(s=>s.trim()).filter(s=>s);
 
         const birthdayInput = document.getElementById('contactBirthday');
-        const birthday = birthdayInput.value.trim();
+        const birthdayRaw = birthdayInput.value.trim();
+        // Normalize any accepted format to YYYY-MM-DD for the backend
+        const birthday = normalizeDateToISO(birthdayRaw);
 
         const tagsInput = document.getElementById('contactTags');
         const tags = tagsInput.value.split(',').map(s=>s.trim()).filter(s=>s);
@@ -606,6 +624,30 @@ document.addEventListener('DOMContentLoaded', () => {
              .replace(/>/g, "&gt;")
              .replace(/"/g, "&quot;")
              .replace(/'/g, "&#039;");
+    }
+
+    /** Convert YYYY-MM-DD (backend) to DD.MM.YYYY (UI display). */
+    function formatDateDisplay(isoStr) {
+        if (!isoStr) return '';
+        const m = String(isoStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m ? `${m[3]}.${m[2]}.${m[1]}` : escapeHtml(isoStr);
+    }
+
+    /** Convert any accepted date format to YYYY-MM-DD for the backend. */
+    function normalizeDateToISO(val) {
+        if (!val) return '';
+        const fmts = [
+            { re: /^(\d{2})\.(\d{2})\.(\d{4})$/, d: 1, m: 2, y: 3 },
+            { re: /^(\d{2})\/(\d{2})\/(\d{4})$/, d: 1, m: 2, y: 3 },
+            { re: /^(\d{4})-(\d{2})-(\d{2})$/, y: 1, m: 2, d: 3 },
+        ];
+        for (const f of fmts) {
+            const m = val.match(f.re);
+            if (m) {
+                return `${m[f.y]}-${String(m[f.m]).padStart(2,'0')}-${String(m[f.d]).padStart(2,'0')}`;
+            }
+        }
+        return val; // fallback
     }
 
     function checkWelcomeModal() {

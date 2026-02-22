@@ -140,10 +140,12 @@ def create_app():
             
             logger.info(f"Import successful: {stats['imported']} imported, {stats['merged']} merged, {stats['skipped']} skipped")
             return jsonify({
-                "status": "success", 
+                "status": "success",
+                "format": fmt,
                 "imported": stats["imported"],
                 "merged": stats["merged"],
-                "skipped": stats["skipped"]
+                "skipped": stats["skipped"],
+                "warnings": stats.get("warnings", []),
             }), 200
             
         except Exception as e:

@@ -11,7 +11,7 @@ class SQLiteStorage(StorageBackend):
         self._init_db()
 
     def _init_db(self):
-        with sqlite3.connect(self.filepath) as conn:
+        with sqlite3.connect(self.filepath, timeout=10) as conn:
             cursor = conn.cursor()
             cursor.execute('''
                 CREATE TABLE IF NOT EXISTS records (
@@ -22,7 +22,7 @@ class SQLiteStorage(StorageBackend):
             conn.commit()
 
     def save(self, records: List[Record]) -> None:
-        with sqlite3.connect(self.filepath) as conn:
+        with sqlite3.connect(self.filepath, timeout=10) as conn:
             cursor = conn.cursor()
             cursor.execute('DELETE FROM records')
             
@@ -41,7 +41,7 @@ class SQLiteStorage(StorageBackend):
             return []
         
         records = []
-        with sqlite3.connect(self.filepath) as conn:
+        with sqlite3.connect(self.filepath, timeout=10) as conn:
             cursor = conn.cursor()
             cursor.execute('SELECT data FROM records')
             rows = cursor.fetchall()

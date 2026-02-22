@@ -14,9 +14,9 @@ PHONE_ERRORS = [
 
 BIRTHDAY_ERRORS = [
     "Are you a time traveler? Birthdays cannot be in the future!",
-    "That date looks invalid. We need a YYYY-MM-DD format, please.",
+    "That date looks invalid. We need DD.MM.YYYY format, please.",
     "Unless you're a vampire born before 1900, that year is invalid.",
-    "Birthdays are important! Please format yours correctly as YYYY-MM-DD.",
+    "Birthdays are important! Please format yours correctly as DD.MM.YYYY.",
 ]
 
 LANGUAGE_ERRORS = [
