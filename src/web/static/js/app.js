@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const previewCount = document.getElementById('previewCount');
 
     let currentSort = '';
+    let currentDesc = false;
     let currentSearch = '';
     let pendingImportFile = null;
 
@@ -158,7 +159,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tableHeaders.forEach(th => {
         th.addEventListener('click', () => {
-            currentSort = th.dataset.sort;
+            const requestedSort = th.dataset.sort;
+            if (currentSort === requestedSort) {
+                currentDesc = !currentDesc;
+            } else {
+                currentSort = requestedSort;
+                currentDesc = false;
+            }
+            
+            tableHeaders.forEach(header => {
+                header.innerHTML = header.innerHTML.replace(' ⇡', ' ⇕').replace(' ⇣', ' ⇕');
+            });
+            th.innerHTML = th.innerHTML.replace(' ⇕', currentDesc ? ' ⇣' : ' ⇡').replace(' ⇡', currentDesc ? ' ⇣' : ' ⇡');
+            
             loadContacts();
         });
     });
@@ -386,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function loadContacts() {
         let url = '/api/contacts?';
         if (currentSearch) url += `q=${encodeURIComponent(currentSearch)}&`;
-        if (currentSort) url += `sort=${currentSort}`;
+        if (currentSort) url += `sort=${currentSort}&desc=${currentDesc}&`;
 
         fetch(url)
             .then(res => res.json())

@@ -47,13 +47,12 @@ def create_app():
     def get_contacts():
         q = request.args.get("q", "").strip()
         sort_by = request.args.get("sort", "").strip()
+        desc = request.args.get("desc", "false").lower() == "true"
         
         if q:
-            records = service.search_records(q)
-            if sort_by:
-                records = sorted(records, key=lambda r: r.get(sort_by, ""))
+            records = service.search_records(q, sort_by, desc)
         elif sort_by:
-            records = service.sort_records(sort_by)
+            records = service.sort_records(sort_by, desc)
         else:
             records = service.get_all_records()
             
@@ -128,9 +127,10 @@ def create_app():
             added = service.import_data(backend)
             return jsonify({"status": "success", "added": added}), 200
         except Exception as e:
+            return jsonify({"status": "error", "message": "Failed to parse imported file. Ensure it matches standard schematics."}), 400
+        finally:
             if os.path.exists(temp_path):
                 os.remove(temp_path)
-            return jsonify({"status": "error", "message": "Failed to parse imported file. Ensure it matches standard schematics."}), 400
 
     @app.route("/api/export", methods=["GET"])
     def api_export():
@@ -150,9 +150,12 @@ def create_app():
             
         filepath = export_path_map[fmt]
         
+        # Phase 2 Guarantee: Ensure file exists before browser transport
+        service._save_all()
+        
         if os.path.exists(filepath):
             as_attachment = True
-            return send_file(filepath, as_attachment=as_attachment)
+            return send_file(os.path.abspath(filepath), as_attachment=as_attachment)
         else:
             return jsonify({"status": "error", "message": f"Export file not found for {fmt}"}), 404
 

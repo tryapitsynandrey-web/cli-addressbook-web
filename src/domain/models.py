@@ -240,18 +240,24 @@ class AddressBook:
                 continue
         return results
 
-    def sort(self, by: str = "name") -> List[Record]:
+    def sort(self, by: str = "name", desc: bool = False) -> List[Record]:
         by = by.strip().lower()
         if by == "name":
-            return sorted(self.records, key=lambda r: r.name.lower())
+            return sorted(self.records, key=lambda r: r.name.lower(), reverse=desc)
         elif by == "phone":
-            return sorted(self.records, key=lambda r: r.phones[0].value if r.phones else "")
+            def get_phone_num(r):
+                if not r.phones: return 0
+                return int(re.sub(r'\D', '', r.phones[0].value))
+            return sorted(self.records, key=get_phone_num, reverse=desc)
         elif by == "email":
-            return sorted(self.records, key=lambda r: r.emails[0].value.lower() if r.emails else "")
+            return sorted(self.records, key=lambda r: r.emails[0].value.lower() if r.emails else "", reverse=desc)
         elif by == "birthday":
-            return sorted(self.records, key=lambda r: r.birthday._date_obj if r.birthday else datetime.max)
+            def get_upcoming(r):
+                d = r.get_days_to_birthday()
+                return d if d is not None else 9999
+            return sorted(self.records, key=get_upcoming, reverse=desc)
         elif by == "tag":
-            return sorted(self.records, key=lambda r: r.tags[0].value if r.tags else "")
+            return sorted(self.records, key=lambda r: r.tags[0].value if r.tags else "", reverse=desc)
         else:
             return self.records
 

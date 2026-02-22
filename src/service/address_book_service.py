@@ -1,4 +1,4 @@
-from typing import List, Dict, Optional
+from typing import Any, Optional, Dict, List
 from src.domain.models import Record, AddressBook, Phone, Email, Birthday, Tag, Note
 from src.persistence.storage import StorageBackend
 from src.persistence.json_storage import JSONStorage
@@ -46,11 +46,16 @@ class AddressBookService:
     def get_all_records(self) -> List[dict]:
         return [r.to_dict() for r in self.book.get_all()]
 
-    def search_records(self, query: str) -> List[dict]:
-        return [r.to_dict() for r in self.book.search(query)]
+    def search_records(self, query: str, sort_by: str = "", desc: bool = False) -> List[dict]:
+        results = self.book.search(query)
+        if sort_by:
+            temp_book = AddressBook()
+            temp_book.set_records(results)
+            results = temp_book.sort(sort_by, desc)
+        return [r.to_dict() for r in results]
 
-    def sort_records(self, by: str) -> List[dict]:
-        return [r.to_dict() for r in self.book.sort(by)]
+    def sort_records(self, by: str, desc: bool = False) -> List[dict]:
+        return [r.to_dict() for r in self.book.sort(by, desc)]
 
     def get_record(self, name: str) -> Optional[Dict[str, Any]]:
         record = self.book.find(name)
@@ -116,6 +121,11 @@ class AddressBookService:
             else:
                 self.book.add_record(r)
                 added_count += 1
+                
+        # Phase 2 constraint: Sort contacts deterministically after merge
+        sorted_records = self.book.sort("name")
+        self.book.set_records(sorted_records)
+        
         self._save_all()
         return added_count
 
@@ -123,4 +133,5 @@ class AddressBookService:
         # Since all 5 backends are live-synced, an 'export' is just 
         # serving the physical file out of the data dir.
         # But this function is kept for parity and future abstraction.
+        self._save_all()
         backend.save(self.book.get_all())
