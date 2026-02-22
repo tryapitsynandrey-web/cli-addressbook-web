@@ -148,6 +148,14 @@ document.addEventListener('DOMContentLoaded', () => {
         loadContacts();
     });
 
+    // Hotkeys (Phase 7 - Polish)
+    window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            searchInput.focus();
+        }
+    });
+
     tableHeaders.forEach(th => {
         th.addEventListener('click', () => {
             currentSort = th.dataset.sort;
@@ -173,9 +181,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('click', (e) => {
-        if (e.target == contactModal) { contactModal.style.display = 'none'; clearInlineErrors(); }
+        // Only close Export/Import on outside click (Phase 3 constraint - don't lose data)
         if (e.target == exportModal) exportModal.style.display = 'none';
         if (e.target == importModal) { importModal.style.display = 'none'; resetImportState(); }
+    });
+    
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            contactModal.style.display = 'none';
+            exportModal.style.display = 'none';
+            if(importModal.style.display === 'block') { importModal.style.display = 'none'; resetImportState(); }
+            clearInlineErrors();
+        }
     });
 
     contactForm.addEventListener('submit', (e) => {
@@ -260,6 +277,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const confirmed = await showConfirm('Confirm Import', 'Are you sure you wish to merge these contacts? Missing fields will be populated.');
         if (!confirmed) return;
         
+        const origText = executeImportBtn.innerText;
+        executeImportBtn.innerHTML = '<span class="loading-spinner"></span> Importing...';
+        executeImportBtn.disabled = true;
+
         const formData = new FormData();
         formData.append('file', pendingImportFile);
         
@@ -274,16 +295,44 @@ document.addEventListener('DOMContentLoaded', () => {
             resetImportState();
             
             if(data.status === 'success') { 
-                showConfirm('Success', data.added + ' contacts logically merged/imported.', true);
+                showToast(data.added + ' contacts logically merged/imported.', 'success');
                 loadContacts();
             } else {
-                showConfirm('Error', typeof data.message === 'string' ? data.message : "An unknown error occurred", true);
+                showToast(typeof data.message === 'string' ? data.message : "An unknown error occurred", 'error');
             }
         } catch (err) {
             importModal.style.display = 'none';
-            showConfirm('Error', 'Failed to upload or parse data appropriately.', true);
+            showToast('Failed to upload or parse data appropriately.', 'error');
+        } finally {
+            executeImportBtn.innerHTML = origText;
+            executeImportBtn.disabled = false;
         }
     });
+
+    // Phase 5: Toast Notifications
+    function showToast(message, type = 'info') {
+        let container = document.getElementById('toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'toast-container';
+            document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        
+        let icon = 'ℹ️';
+        if(type === 'success') icon = '✅';
+        if(type === 'error') icon = '❌';
+
+        toast.innerHTML = `<span>${icon}</span> <div>${escapeHtml(message)}</div>`;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('fade-out');
+            toast.addEventListener('animationend', () => toast.remove());
+        }, 3500);
+    }
 
     // Functions
     function showConfirm(title, message, isAlert = false) {
@@ -305,19 +354,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 modal.style.display = 'none';
                 yesBtn.removeEventListener('click', onYes);
                 noBtn.removeEventListener('click', onNo);
-                window.removeEventListener('click', onWindowClick);
-                window.removeEventListener('keydown', onEsc);
             };
             
             const onYes = () => { cleanup(); resolve(true); };
             const onNo = () => { cleanup(); resolve(false); };
-            const onWindowClick = (e) => { if (e.target == modal) { cleanup(); resolve(false); } };
-            const onEsc = (e) => { if (e.key === 'Escape') { cleanup(); resolve(false); } };
             
             yesBtn.addEventListener('click', onYes);
             noBtn.addEventListener('click', onNo);
-            window.addEventListener('click', onWindowClick);
-            window.addEventListener('keydown', onEsc);
         });
     }
 
@@ -361,17 +404,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
         records.forEach(r => {
             const tr = document.createElement('tr');
+            
+            // Birthday Logic (Phase 2 constraint)
+            let bdayChip = '';
+            if (r.days_to_birthday !== null) {
+                let pClass = 'bday-normal';
+                if (r.days_to_birthday < 7) pClass = 'bday-urgent';
+                else if (r.days_to_birthday <= 30) pClass = 'bday-soon';
+                bdayChip = `<span class="tag ${pClass}">${r.days_to_birthday} days</span>`;
+            }
+
             tr.innerHTML = `
                 <td><strong>${escapeHtml(r.name)}</strong></td>
                 <td>${escapeHtml(r.phones.join(', '))}</td>
                 <td>${escapeHtml(r.emails.join(', '))}</td>
                 <td>${escapeHtml(r.birthday || '')}</td>
-                <td>${r.days_to_birthday !== null ? r.days_to_birthday : ''}</td>
+                <td>${bdayChip}</td>
                 <td>${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</td>
                 <td class="actions-cell">
                     <button class="btn btn-small btn-primary edit-btn" data-record='${JSON.stringify(r).replace(/'/g, "&apos;")}'>Edit</button>
-                    <button class="btn btn-small btn-danger delete-btn" data-name="${escapeHtml(r.name)}">Delete</button>
-                    <div style="font-size: 0.75rem; margin-top: 4px; color: #666;">Notes: ${escapeHtml(r.notes.join('; '))}</div>
+                    <button class="btn btn-small btn-danger delete-btn" data-name="${escapeHtml(r.name)}" style="margin-left: 0.25rem;">🗑 Delete</button>
+                    
+                    <div class="notes-cell" style="margin-top: 0.5rem;">
+                        <div class="notes-text">${escapeHtml(r.notes.join('; '))}</div>
+                        ${r.notes.join('; ').length > 80 ? '<span class="notes-more" onclick="this.previousElementSibling.style.display=\'block\';this.style.display=\'none\';">Read more</span>' : ''}
+                    </div>
                 </td>
             `;
             tbody.appendChild(tr);
@@ -440,6 +497,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const payload = { name, phones, emails, birthday, tags, notes };
         
+        // Phase 3 constraint - Loading State on Save Button
+        const saveBtn = document.getElementById('saveContactBtn');
+        const origText = saveBtn.innerText;
+        saveBtn.innerHTML = '<span class="loading-spinner"></span> Saving...';
+        saveBtn.disabled = true;
+
         if (originalName) {
             fetch(`/api/contacts/${encodeURIComponent(originalName)}`, {
                 method: 'PUT',
@@ -448,14 +511,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }).then(res => res.json()).then(data => {
                 if (data.status === 'success') { 
                     contactModal.style.display='none'; 
+                    showToast(notifier.getMessage('success'), 'success');
                     loadContacts(); 
                 }
                 else {
                     const errType = notifier.interpretBackendError(data.message);
                     setInlineError('contactName', 'error-general', notifier.getMessage(errType));
+                    showToast("Failed to update contact.", 'error');
                 }
             }).catch(err => {
                 setInlineError('contactName', 'error-general', notifier.getMessage('error'));
+                showToast("Network Error.", 'error');
+            }).finally(() => {
+                saveBtn.innerHTML = origText;
+                saveBtn.disabled = false;
             });
         } else {
             fetch(`/api/contacts`, {
@@ -470,14 +539,24 @@ document.addEventListener('DOMContentLoaded', () => {
                         body: JSON.stringify(payload)
                     }).then(() => {
                         contactModal.style.display='none'; 
+                        showToast(notifier.getMessage('success'), 'success');
                         loadContacts();
+                    }).finally(() => {
+                        saveBtn.innerHTML = origText;
+                        saveBtn.disabled = false;
                     });
                 } else {
                      const errType = notifier.interpretBackendError(data.message);
                      setInlineError('contactName', 'error-general', notifier.getMessage(errType));
+                     showToast("Failed to create contact.", 'error');
+                     saveBtn.innerHTML = origText;
+                     saveBtn.disabled = false;
                 }
             }).catch(err => {
                 setInlineError('contactName', 'error-general', notifier.getMessage('error'));
+                showToast("Network Error.", 'error');
+                saveBtn.innerHTML = origText;
+                saveBtn.disabled = false;
             });
         }
     }
@@ -487,9 +566,10 @@ document.addEventListener('DOMContentLoaded', () => {
             method: 'DELETE'
         }).then(res => res.json()).then(data => {
             if (data.status === 'success') { 
+                showToast("Contact deleted forever.", 'success');
                 loadContacts(); 
             } else { 
-                showConfirm('Error Deleting', notifier.getMessage(notifier.interpretBackendError(data.message)), true);
+                showToast(notifier.getMessage(notifier.interpretBackendError(data.message)), 'error');
             }
         });
     }

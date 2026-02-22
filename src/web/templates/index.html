@@ -7,26 +7,42 @@
     </div>
     
     <div class="import-export">
-        <button id="importBtn" class="btn btn-secondary">Import Contacts</button>
-        <button id="exportBtn" class="btn btn-secondary">Export Contacts</button>
-        <button id="addContactBtn" class="btn btn-success" style="margin-left:1rem;">+ Add Contact</button>
+        <button id="importBtn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Import
+        </button>
+        <button id="exportBtn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Export
+        </button>
+        <button id="addContactBtn" class="btn btn-primary" style="margin-left:1rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Contact
+        </button>
     </div>
 </section>
 
 <section class="contacts-table-section">
-    <h2>Contacts</h2>
-    <table class="contacts-table" id="contactsTable">
-        <thead>
-            <tr>
-                <th data-sort="name" class="sortable">Name ⇕</th>
-                <th data-sort="phone" class="sortable">Phones ⇕</th>
-                <th data-sort="email" class="sortable">Emails ⇕</th>
-                <th data-sort="birthday" class="sortable">Birthday ⇕</th>
-                <th>Days to BDay</th>
-                <th data-sort="tag" class="sortable">Tags ⇕</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <h2>Contacts Collection</h2>
+    <div style="overflow-x: auto;">
+        <table class="contacts-table" id="contactsTable">
+            <thead>
+                <tr>
+                    <th data-sort="name" class="sortable">🧑‍💼 Name ⇕</th>
+                    <th data-sort="phone" class="sortable">📞 Phones ⇕</th>
+                    <th data-sort="email" class="sortable">✉️ Emails ⇕</th>
+                    <th data-sort="birthday" class="sortable">🎂 Birthday ⇕</th>
+                    <th>⏳ Days to BDay</th>
+                    <th data-sort="tag" class="sortable">🏷️ Tags ⇕</th>
+                    <th>📝 Actions & Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Populated via JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</section>
         <tbody>
             <!-- Populated via JavaScript -->
         </tbody>
