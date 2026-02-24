@@ -34,28 +34,30 @@ A production-grade local web application that guarantees data integrity, prevent
 ## 📂 Architecture Overview
 
 The project follows a strict layered architecture with clear separation of concerns.
+
+```text
 cli-bot-web/
-├── app.py                            # Application bootstrap (Flask app factory runner)
-├── requirements.txt                  # Minimal runtime dependencies
-├── data/                             # Synchronized persistence outputs (runtime-only)
+├── app.py                     # Application bootstrap (Flask app factory runner)
+├── requirements.txt           # Minimal runtime dependencies
+├── data/                      # Synchronized persistence outputs (runtime-only)
 │   └── data.(csv|json|pkl|sqlite|yaml)
 ├── src/
-│   ├── domain/                       # Core business logic
-│   │   ├── exceptions.py             # Domain-specific validation errors
-│   │   └── models.py                 # Phone, Email, Birthday, Tag, Record entities
-│   ├── persistence/                  # Storage and serialization layer
-│   │   ├── storage.py                # Abstract Storage interface
+│   ├── domain/                # Core business logic
+│   │   ├── exceptions.py      # Domain-specific validation errors
+│   │   └── models.py          # Phone, Email, Birthday, Tag, Record entities
+│   ├── persistence/           # Storage and serialization layer
+│   │   ├── storage.py         # Abstract Storage interface
 │   │   ├── json_storage.py
 │   │   ├── csv_storage.py
 │   │   ├── pkl_storage.py
 │   │   ├── yaml_storage.py
 │   │   ├── sqlite_storage.py
-│   │   └── import_normalizer.py      # Input sanitation and normalization
-│   ├── service/                      # Orchestration and global rules
-│   │   └── address_book_service.py   # State management, deduplication, syncing
-│   └── web/                          # Web API and frontend
-│       ├── app.py                    # Flask routes and REST API
-│       ├── ux_messages.py            # Centralized UX messaging
+│   │   └── import_normalizer.py
+│   ├── service/               # Orchestration and global rules
+│   │   └── address_book_service.py
+│   └── web/                   # Web API and frontend
+│       ├── app.py             # Flask routes and REST API
+│       ├── ux_messages.py     # Centralized UX messaging
 │       ├── templates/
 │       │   ├── base.html
 │       │   └── index.html
