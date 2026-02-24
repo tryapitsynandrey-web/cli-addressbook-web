@@ -1,3 +1,29 @@
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# Byte-compiled / optimized / DLL files
+*.so
+
+# Pytest cache (not present in repo but safe to ignore)
+.pytest_cache/
+
+# SQLite temporary files created at runtime
+data/*.sqlite-shm
+data/*.sqlite-wal
+
+# Local env files
+.env
 # ------------------------------------------------------------
 # Python bytecode / cache
 # ------------------------------------------------------------
