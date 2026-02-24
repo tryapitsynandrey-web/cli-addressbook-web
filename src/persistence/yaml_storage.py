@@ -2,8 +2,10 @@ import yaml
 import os
 import logging
 from typing import List
+
 from src.persistence.storage import StorageBackend
 from src.domain.models import Record
+from src.domain.exceptions import DomainValidationError
 from src.persistence.import_normalizer import normalize_json_contacts
 
 logger = logging.getLogger(__name__)
@@ -13,21 +15,39 @@ class YAMLStorage(StorageBackend):
     def __init__(self, filepath: str = "data/data.yaml"):
         self.filepath = filepath
 
+    def _ensure_parent_dir(self) -> None:
+        parent = os.path.dirname(self.filepath)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+
     def save(self, records: List[Record]) -> None:
+        self._ensure_parent_dir()
+
         data = [r.to_dict() for r in records]
-        with open(self.filepath, "w", encoding="utf-8") as f:
-            yaml.dump(data, f, allow_unicode=True, default_flow_style=False)
+
+        # Atomic write: write to temp then replace
+        tmp_path = f"{self.filepath}.tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            yaml.safe_dump(
+                data,
+                f,
+                allow_unicode=True,
+                default_flow_style=False,
+                sort_keys=False,
+            )
+
+        os.replace(tmp_path, self.filepath)
 
     def load(self) -> List[Record]:
         if not os.path.exists(self.filepath):
             return []
 
-        with open(self.filepath, "r", encoding="utf-8") as f:
-            try:
+        try:
+            with open(self.filepath, "r", encoding="utf-8") as f:
                 raw = yaml.safe_load(f)
-            except yaml.YAMLError as e:
-                logger.warning(f"YAMLStorage.load: failed to parse '{self.filepath}': {e}")
-                return []
+        except (yaml.YAMLError, OSError, ValueError) as e:
+            logger.warning("YAMLStorage.load: failed to parse '%s': %s", self.filepath, e)
+            return []
 
         if not raw:
             return []
@@ -35,13 +55,20 @@ class YAMLStorage(StorageBackend):
         try:
             normalized = normalize_json_contacts(raw)
         except ValueError as e:
-            logger.warning(f"YAMLStorage.load: unsupported structure: {e}")
+            logger.warning("YAMLStorage.load: unsupported structure: %s", e)
             return []
 
         records: List[Record] = []
         for item in normalized:
             try:
                 records.append(Record.from_dict(item))
-            except Exception as e:
-                logger.warning(f"YAMLStorage.load: skipping malformed record '{item.get('name', '?')}': {e}")
+            except DomainValidationError as e:
+                logger.warning(
+                    "YAMLStorage.load: skipping invalid record '%s': %s",
+                    (item.get("name") if isinstance(item, dict) else "?"),
+                    e,
+                )
+            except (TypeError, KeyError) as e:
+                logger.warning("YAMLStorage.load: skipping malformed record item: %s", e)
+
         return records

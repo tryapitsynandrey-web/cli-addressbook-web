@@ -1,4 +1,6 @@
 from typing import Any, Optional, Dict, List
+import logging
+
 from src.domain.models import Record, AddressBook, Phone, Email, Birthday, Tag, Note
 from src.domain.exceptions import DomainValidationError
 from src.persistence.storage import StorageBackend
@@ -7,66 +9,140 @@ from src.persistence.csv_storage import CSVStorage
 from src.persistence.pkl_storage import PickleStorage
 from src.persistence.yaml_storage import YAMLStorage
 from src.persistence.sqlite_storage import SQLiteStorage
-import os
-import logging
 
 logger = logging.getLogger(__name__)
 
+
 class AddressBookService:
+    """
+    Application service coordinating:
+    - domain AddressBook
+    - persistence backends
+    - import/export workflows
+
+    This layer contains NO business rules.
+    """
+
     def __init__(self):
         self.book = AddressBook()
-        
-        # Instantiate 5 required format synced backends
-        self.backends = {
+
+        self.backends: Dict[str, StorageBackend] = {
             "json": JSONStorage("data/data.json"),
             "csv": CSVStorage("data/data.csv"),
             "pkl": PickleStorage("data/data.pkl"),
             "yaml": YAMLStorage("data/data.yaml"),
-            "sqlite": SQLiteStorage("data/data.sqlite")
+            "sqlite": SQLiteStorage("data/data.sqlite"),
         }
-        
+
         self._load_initial_data()
 
-    def _load_initial_data(self):
-        # We use JSON as the primary read source of truth to seed memory, 
-        # but all 5 backends will be written to concurrently afterwards.
-        # If no JSON exists, we'll try reading sequentially until one works.
-        records = []
-        for backend in self.backends.values():
-            records = backend.load()
-            if records:
-                break
-                
-        self.book.set_records(records)
-        
-        # Immediately sync back to ensure all 5 exist if we booted from just 1
-        self._save_all()
+    # ------------------------------------------------------------------
+    # Bootstrap & persistence
+    # ------------------------------------------------------------------
 
-    def _save_all(self):
+    def _load_initial_data(self) -> None:
+        """
+        Load initial state from the first non-empty backend.
+        Does NOT persist anything unless data was actually loaded.
+        """
+        for backend in self.backends.values():
+            try:
+                records = backend.load()
+            except Exception as e:
+                logger.warning("Bootstrap: failed loading from backend %s: %s", backend, e)
+                continue
+
+            if records:
+                self.book.set_records(records)
+                logger.info("Bootstrap: loaded %d records from %s", len(records), backend.__class__.__name__)
+                self._save_all()
+                return
+
+        # No data found anywhere: keep clean slate, do NOT create files
+        logger.info("Bootstrap: no existing data found, starting with empty address book.")
+
+    def _save_all(self) -> None:
+        """
+        Persist current state to all backends.
+        Fail-fast: any backend error aborts the operation.
+        """
         records = self.book.get_all()
         for backend in self.backends.values():
             backend.save(records)
 
+    # ------------------------------------------------------------------
+    # Read operations
+    # ------------------------------------------------------------------
+
     def get_all_records(self) -> List[dict]:
         return [r.to_dict() for r in self.book.get_all()]
-
-    def search_records(self, query: str, sort_by: str = "", desc: bool = False) -> List[dict]:
-        results = self.book.search(query)
-        if sort_by:
-            temp_book = AddressBook()
-            temp_book.set_records(results)
-            results = temp_book.sort(sort_by, desc)
-        return [r.to_dict() for r in results]
-
-    def sort_records(self, by: str, desc: bool = False) -> List[dict]:
-        return [r.to_dict() for r in self.book.sort(by, desc)]
 
     def get_record(self, name: str) -> Optional[Dict[str, Any]]:
         record = self.book.find(name)
         return record.to_dict() if record else None
 
-    def add_record(self, name: str) -> dict:
+    def search_records(self, query: str, sort_by: str = "", desc: bool = False) -> List[dict]:
+        results = self.book.search(query)
+        if sort_by:
+            temp = AddressBook()
+            temp.set_records(results)
+            results = temp.sort(sort_by, desc)
+        return [r.to_dict() for r in results]
+
+    def sort_records(self, by: str, desc: bool = False) -> List[dict]:
+        return [r.to_dict() for r in self.book.sort(by, desc)]
+
+    # ------------------------------------------------------------------
+    # Write operations
+    # ------------------------------------------------------------------
+
+    def _check_duplicates(self, phones: List[str], emails: List[str], exclude_name: Optional[str] = None) -> None:
+        parsed_phones = {Phone(p).value for p in phones}
+        parsed_emails = {Email(e).value.lower() for e in emails}
+
+        for r in self.book.get_all():
+            if exclude_name and r.name.lower() == exclude_name.lower():
+                continue
+
+            for p in r.phones:
+                if p.value in parsed_phones:
+                    raise ValueError(f"Phone {p.value} is already used by '{r.name}'.")
+
+            for e in r.emails:
+                if e.value.lower() in parsed_emails:
+                    raise ValueError(f"Email {e.value} is already used by '{r.name}'.")
+
+    def add_record(
+        self,
+        name: str,
+        phones: Optional[List[str]] = None,
+        emails: Optional[List[str]] = None,
+        birthday: str = "",
+        tags: Optional[List[str]] = None,
+        notes: Optional[List[str]] = None,
+    ) -> dict:
+
+        if self.book.find(name):
+            raise ValueError(f"Contact '{name}' already exists.")
+
+        phones = phones or []
+        emails = emails or []
+
+        self._check_duplicates(phones, emails)
+
         record = Record(name)
+
+        for p in phones:
+            record.add_phone(Phone(p))
+        for e in emails:
+            record.add_email(Email(e))
+        if birthday:
+            record.set_birthday(Birthday(birthday))
+        for t in tags or []:
+            record.add_tag(Tag(t))
+        for n in notes or []:
+            record.add_note(Note(n))
+
         self.book.add_record(record)
         self._save_all()
         return record.to_dict()
@@ -75,142 +151,123 @@ class AddressBookService:
         self.book.delete_record(name)
         self._save_all()
 
-    def update_record(self, old_name: str, new_name: str, phones: List[str], emails: List[str], birthday: str, tags: List[str], notes: List[str]) -> None:
+    def update_record(
+        self,
+        old_name: str,
+        new_name: str,
+        phones: List[str],
+        emails: List[str],
+        birthday: str,
+        tags: List[str],
+        notes: List[str],
+    ) -> None:
+
         record = self.book.find(old_name)
         if not record:
-            raise ValueError(f"Contact {old_name} not found.")
+            raise ValueError(f"Contact '{old_name}' not found.")
 
-        # If name changed, we need to ensure it doesn't collide
         if old_name.lower() != new_name.lower() and self.book.find(new_name):
-            raise ValueError(f"Contact {new_name} already exists.")
+            raise ValueError(f"Contact '{new_name}' already exists.")
 
-        record.name = new_name
-        record.phones = []
-        record.emails = []
-        record.clear_birthday()
-        record.tags = []
-        record.notes = []
+        self._check_duplicates(phones, emails, exclude_name=old_name)
 
+        # Rebuild record safely
+        updated = Record(new_name)
         for p in phones:
-            record.add_phone(Phone(p))
+            updated.add_phone(Phone(p))
         for e in emails:
-            record.add_email(Email(e))
+            updated.add_email(Email(e))
         if birthday:
-            record.set_birthday(Birthday(birthday))
+            updated.set_birthday(Birthday(birthday))
         for t in tags:
-            record.add_tag(Tag(t))
+            updated.add_tag(Tag(t))
         for n in notes:
-            record.add_note(Note(n))
+            updated.add_note(Note(n))
+
+        self.book.delete_record(old_name)
+        self.book.add_record(updated)
 
         self._save_all()
 
-    def import_data(self, backend: StorageBackend) -> Dict[str, int]:
-        """
-        Load records from an import backend, validate each one against the
-        domain model, merge or insert, then resave all 5 formats.
+    # ------------------------------------------------------------------
+    # Import / Export
+    # ------------------------------------------------------------------
 
-        Always returns a dict with integer keys: imported, merged, skipped.
-        Never raises — all errors are logged and counted.
-        """
-        # Guarantee zero-initialized integer stats (no None, no undefined)
-        stats: Dict[str, int] = {"imported": 0, "merged": 0, "skipped": 0}
+    def _find_match(self, record: Record) -> Optional[Record]:
+        existing = self.book.find(record.name)
+        if existing:
+            return existing
 
-        # Step 7: Defensive outer load — backend.load() itself may raise on
-        # corrupt files, empty SQLite tables, etc.
-        try:
-            imported_records = backend.load()
-        except Exception as e:
-            logger.error(f"import_data: backend.load() failed: {e}")
-            raise  # Re-raise so the route layer can catch it and return 400
+        incoming_emails = {e.value.lower() for e in record.emails}
+        incoming_phones = {p.value for p in record.phones}
 
+        for r in self.book.get_all():
+            if incoming_emails & {e.value.lower() for e in r.emails}:
+                return r
+            if incoming_phones & {p.value for p in r.phones}:
+                return r
+
+        return None
+
+    def import_data(self, backend: StorageBackend) -> Dict[str, Any]:
+        stats = {"imported": 0, "merged": 0, "skipped": 0, "warnings": []}
+
+        imported_records = backend.load()
         if not imported_records:
-            # Valid empty import — return zeros, not undefined
             return stats
 
-        for pending_record in imported_records:
-            # Step 3 - Schema Validation: re-validate through domain layer
+        for incoming in imported_records:
             try:
-                # Force checking the name first. If invalid, Record.__init__ fails.
-                valid_record = Record(pending_record.name)
+                valid = Record(incoming.name)
 
-                # Phones: skip individually invalid, keep valid ones
-                for p in pending_record.phones:
+                for p in incoming.phones:
                     try:
-                        valid_record.add_phone(Phone(p.value))
+                        valid.add_phone(Phone(p.value))
                     except DomainValidationError:
-                        logger.warning(f"Skipped invalid phone '{p.value}' for '{valid_record.name}'")
+                        stats["warnings"].append(f"Invalid phone '{p.value}' skipped for '{valid.name}'")
 
-                # Emails: skip individually invalid
-                for e in pending_record.emails:
+                for e in incoming.emails:
                     try:
-                        valid_record.add_email(Email(e.value))
+                        valid.add_email(Email(e.value))
                     except DomainValidationError:
-                        logger.warning(f"Skipped invalid email '{e.value}' for '{valid_record.name}'")
+                        stats["warnings"].append(f"Invalid email '{e.value}' skipped for '{valid.name}'")
 
-                # Birthday: keep existing if new is invalid
-                if pending_record.birthday:
-                    try:
-                        valid_record.set_birthday(Birthday(pending_record.birthday.value))
-                    except DomainValidationError:
-                        logger.warning(f"Skipped invalid birthday '{pending_record.birthday.value}' for '{valid_record.name}'")
+                if incoming.birthday:
+                    valid.set_birthday(Birthday(incoming.birthday.value))
 
-                # Tags: skip individually invalid
-                for t in pending_record.tags:
-                    try:
-                        valid_record.add_tag(Tag(t.value))
-                    except DomainValidationError:
-                        logger.warning(f"Skipped invalid tag '{t.value}' for '{valid_record.name}'")
-
-                # Notes: accept as-is (free text)
-                for n in pending_record.notes:
-                    valid_record.add_note(Note(n.value))
+                for t in incoming.tags:
+                    valid.add_tag(Tag(t.value))
+                for n in incoming.notes:
+                    valid.add_note(Note(n.value))
 
             except DomainValidationError as e:
-                logger.warning(f"Skipped record entirely (name invalid): {e}")
-                stats["skipped"] += 1
-                continue
-            except Exception as e:
-                logger.warning(f"Skipped malformed record: {e}")
+                stats["warnings"].append(str(e))
                 stats["skipped"] += 1
                 continue
 
-            # Step 4 - Merge logic
-            existing = self.book.find(valid_record.name)
+            existing = self._find_match(valid)
             if existing:
-                # Uniquely merge all fields
-                for p in valid_record.phones:
+                for p in valid.phones:
                     existing.add_phone(p)
-                for e in valid_record.emails:
+                for e in valid.emails:
                     existing.add_email(e)
-                for t in valid_record.tags:
+                for t in valid.tags:
                     existing.add_tag(t)
-                for n in valid_record.notes:
+                for n in valid.notes:
                     existing.add_note(n)
-                # Replace birthday only if the incoming record has a valid one
-                if valid_record.birthday:
-                    existing.set_birthday(valid_record.birthday)
+                if valid.birthday:
+                    existing.set_birthday(valid.birthday)
 
                 stats["merged"] += 1
             else:
-                self.book.add_record(valid_record)
+                self.book.add_record(valid)
                 stats["imported"] += 1
 
-        # Sort deterministically after merge
         self.book.set_records(self.book.sort("name"))
-
-        # Step 5 - Resave all 5 formats
         self._save_all()
 
-        # Step 6 - Guarantee all values are integers
-        return {
-            "imported": int(stats["imported"]),
-            "merged":   int(stats["merged"]),
-            "skipped":  int(stats["skipped"]),
-        }
+        return stats
 
     def export_data(self, backend: StorageBackend) -> None:
-        # Since all 5 backends are live-synced, an 'export' is just 
-        # serving the physical file out of the data dir.
-        # But this function is kept for parity and future abstraction.
         self._save_all()
         backend.save(self.book.get_all())

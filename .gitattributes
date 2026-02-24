@@ -1,12 +1,46 @@
-# Auto detect text files and perform LF normalization
+# ------------------------------------------------------------
+# Core settings
+# ------------------------------------------------------------
 * text=auto
 
-# Exclude generated data files from language statistics
-*.json linguist-generated=true
-*.csv linguist-generated=true
-data.pkl linguist-generated=true
+# ------------------------------------------------------------
+# Runtime data & user-generated files (exclude from stats)
+# ------------------------------------------------------------
+data/*               linguist-generated
+*.json               linguist-generated
+*.csv                linguist-generated
+*.pkl                linguist-generated
+*.sqlite             linguist-generated
+*.yaml               linguist-generated
+*.yml                linguist-generated
 
-# Keep stats clear and accurate for the portfolio
-*.html linguist-detectable=true
-*.css linguist-detectable=true
-*.py linguist-detectable=true
+# ------------------------------------------------------------
+# Temporary / export files
+# ------------------------------------------------------------
+*.tmp                linguist-generated
+*.log                linguist-generated
+
+# ------------------------------------------------------------
+# Test fixtures / local experiments
+# ------------------------------------------------------------
+test_addressbook/*   linguist-generated
+tests/fixtures/*     linguist-generated
+
+# ------------------------------------------------------------
+# Documentation
+# ------------------------------------------------------------
+README.md            linguist-documentation
+README_*.md          linguist-documentation
+docs/**              linguist-documentation
+
+# ------------------------------------------------------------
+# Frontend assets — count as real code
+# ------------------------------------------------------------
+*.js                 linguist-language=JavaScript
+*.css                linguist-language=CSS
+*.html               linguist-language=HTML
+
+# ------------------------------------------------------------
+# Backend — force Python dominance
+# ------------------------------------------------------------
+*.py                 linguist-language=Python

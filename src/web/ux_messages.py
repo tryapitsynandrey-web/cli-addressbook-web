@@ -1,39 +1,58 @@
 EMAIL_ERRORS = [
-    "That doesn't look like a real email address... unless your domain is actually '.qwerty'.",
-    "Hmm, I think you missed an '@' or a valid domain there.",
-    "Are you sure that's your email? It looks a bit broken.",
-    "Bzzzt. Invalid email format detected. Please try again with a real one!",
+    "📧 Invalid email format. Please use something like name@example.com.",
+    "🤔 Looks like the '@' part or domain is missing. Emails usually need both.",
+    "❌ That email doesn’t match a standard format. Try: name@example.com.",
+    "🛠 Please enter a valid email address (letters, numbers, @, and a domain).",
+    "😅 That email looks a bit… creative. Unfortunately, we need a real one.",
+    "📬 Close, but not quite. Double-check the email format and try again.",
+    "🚫 This email format is not supported. Please correct it and retry.",
 ]
 
 PHONE_ERRORS = [
-    "Whoops, that phone number isn't in a supported format (+380, +1, +44, or European).",
-    "Is that a phone number or a secret code? We need a valid international format.",
-    "That phone number format isn't quite right. Make sure it starts with the correct country code!",
-    "I tried dialing that, and a fax machine answered. Just kidding, but the format is definitely wrong.",
+    "📞 Invalid phone format. Use an international number starting with '+'.",
+    "🌍 Phone number must include a valid country code (e.g., +380, +1, +44).",
+    "❌ That doesn’t look like a supported international phone number.",
+    "📱 Please enter a valid phone number in international format (E.164-style).",
+    "🤖 I tried to understand that number… and failed. Please check the format.",
+    "☎️ Phone numbers usually start with '+' and contain digits only.",
+    "⚠️ Unsupported phone format. Example: +380XXXXXXXXX.",
 ]
 
 BIRTHDAY_ERRORS = [
-    "Are you a time traveler? Birthdays cannot be in the future!",
-    "That date looks invalid. We need a YYYY-MM-DD format, please.",
-    "Unless you're a vampire born before 1900, that year is invalid.",
-    "Birthdays are important! Please format yours correctly as YYYY-MM-DD.",
+    "🎂 Birthday cannot be in the future — unless you’re a time traveler.",
+    "📅 Invalid date format. Supported: DD.MM.YYYY, DD/MM/YYYY, YYYY-MM-DD.",
+    "⏳ Birthday year must be 1900 or later.",
+    "❌ That date doesn’t look valid. Please double-check it.",
+    "🧠 Remember: birthdays usually already happened 😉",
+    "📆 Please enter a real calendar date (e.g., 19.11.1995).",
+    "🚫 This birthday format is not supported. Try again.",
 ]
 
 LANGUAGE_ERRORS = [
-    "Hold up! We only support Latin characters for now.",
-    "Looks like you're using some non-English characters. Please stick to Latin letters.",
-    "Whoa, I don't speak that language yet. English/Latin characters only, please!",
+    "🔤 Only Latin characters are supported in this field.",
+    "🌐 Please use English/Latin letters, numbers, and basic symbols only.",
+    "❌ Unsupported characters detected. Try switching to Latin letters.",
+    "🧩 This field doesn’t support non-Latin characters yet.",
+    "🤖 I wish I spoke every language — but for now, Latin only.",
+    "⚠️ Invalid characters found. Please revise your input.",
 ]
 
 GENERAL_SUCCESS = [
-    "Boom! Saved successfully.",
-    "All done. Looking good!",
-    "Saved! That was easy, right?",
-    "Success! Your address book just got a little smarter.",
+    "✅ Saved successfully!",
+    "🎉 Done! Your changes have been saved.",
+    "💾 All set — everything is safely stored.",
+    "🚀 Success! Your address book just got an update.",
+    "👌 Changes applied without any issues.",
+    "✨ Smooth and clean — saved successfully.",
+    "📘 Contact saved. Nice and tidy!",
 ]
 
 GENERAL_ERROR = [
-    "Yikes, something went wrong. Let's try that again.",
-    "Well, this is awkward... an error occurred.",
-    "Houston, we have a problem saving your data.",
+    "❌ Something went wrong. Please try again.",
+    "⚠️ Oops! An error occurred while saving.",
+    "🤕 Well… that didn’t work. Let’s try once more.",
+    "🚧 Operation failed. Please check the input and retry.",
+    "😬 That wasn’t supposed to happen. Please try again.",
+    "🛑 Unable to complete the action. Try again in a moment.",
+    "🔄 Error encountered. A retry might help.",
 ]

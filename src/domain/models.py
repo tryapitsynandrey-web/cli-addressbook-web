@@ -1,8 +1,12 @@
 import re
-from datetime import datetime
+from datetime import datetime, date
 from typing import List, Optional
 from src.domain.exceptions import DomainValidationError
 
+
+# =========================
+# VALUE OBJECTS
+# =========================
 
 class Phone:
     def __init__(self, value: str):
@@ -15,8 +19,11 @@ class Phone:
     @value.setter
     def value(self, v: str):
         v = v.strip()
-        if not re.match(r"^\+(380\d{9}|1\d{10}|44\d{10}|[34]\d{8,14})$", v):
-            raise DomainValidationError("Phone must be in a supported international format: +380, +1, +44, or European +3x/+4x.")
+        # E.164 light: + followed by 8–15 digits
+        if not re.fullmatch(r"\+\d{8,15}", v):
+            raise DomainValidationError(
+                "Phone must be in international E.164 format (e.g. +123456789)."
+            )
         self._value = v
 
     def __repr__(self):
@@ -34,7 +41,9 @@ class Email:
     @value.setter
     def value(self, v: str):
         v = v.strip()
-        if not re.match(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]{2,24}$", v):
+        if not re.fullmatch(
+            r"[a-zA-Z0-9_.+-]+@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,24}", v
+        ):
             raise DomainValidationError("Invalid email address format.")
         self._value = v
 
@@ -48,7 +57,6 @@ class Birthday:
 
     @property
     def value(self) -> str:
-        # Returning string format for simplicity in JSON serialization
         return self._date_obj.strftime("%Y-%m-%d")
 
     @value.setter
@@ -58,27 +66,33 @@ class Birthday:
             self._date_obj = datetime.strptime(v, "%Y-%m-%d")
         except ValueError:
             raise DomainValidationError("Birthday must be in YYYY-MM-DD format.")
+
         if self._date_obj.year < 1900:
             raise DomainValidationError("Birthday year must be >= 1900.")
-        if self._date_obj.date() > datetime.now().date():
+        if self._date_obj.date() > date.today():
             raise DomainValidationError("Birthday cannot be in the future.")
 
-    def days_to_birthday(self) -> Optional[int]:
-        today = datetime.now().date()
-        date_obj = self._date_obj.date()
-        next_birthday = date_obj.replace(year=today.year)
-        if next_birthday < today:
-            next_birthday = next_birthday.replace(year=today.year + 1)
-        return (next_birthday - today).days
+    def _next_birthday_date(self) -> date:
+        today = date.today()
+        dob = self._date_obj.date()
+        try:
+            next_bd = dob.replace(year=today.year)
+        except ValueError:  # Feb 29 on non-leap year
+            next_bd = dob.replace(year=today.year, day=28)
+
+        if next_bd < today:
+            try:
+                next_bd = dob.replace(year=today.year + 1)
+            except ValueError:
+                next_bd = dob.replace(year=today.year + 1, day=28)
+
+        return next_bd
+
+    def days_to_birthday(self) -> int:
+        return (self._next_birthday_date() - date.today()).days
 
     def age_next_birthday(self) -> int:
-        """Return the age the contact will turn on their NEXT birthday."""
-        today = datetime.now().date()
-        date_obj = self._date_obj.date()
-        next_birthday = date_obj.replace(year=today.year)
-        if next_birthday < today:
-            next_birthday = next_birthday.replace(year=today.year + 1)
-        return next_birthday.year - date_obj.year
+        return self._next_birthday_date().year - self._date_obj.year
 
     def __repr__(self):
         return f"Birthday('{self.value}')"
@@ -97,8 +111,10 @@ class Tag:
         v = v.strip().lower()
         if not v or len(v) > 50:
             raise DomainValidationError("Tag cannot be empty or exceed 50 characters.")
-        if not re.match(r"^[a-z0-9\s\-]+$", v):
-            raise DomainValidationError("Tag must contain Latin characters and numbers only.")
+        if not re.fullmatch(r"[a-z0-9\s\-]+", v):
+            raise DomainValidationError(
+                "Tag must contain Latin letters, numbers, spaces or hyphens only."
+            )
         self._value = v
 
     def __repr__(self):
@@ -106,6 +122,8 @@ class Tag:
 
 
 class Note:
+    MAX_LENGTH = 1000
+
     def __init__(self, value: str):
         self.value = value
 
@@ -115,19 +133,29 @@ class Note:
 
     @value.setter
     def value(self, v: str):
-        self._value = v.strip()
+        v = v.strip()
+        if len(v) > self.MAX_LENGTH:
+            raise DomainValidationError(
+                f"Note cannot exceed {self.MAX_LENGTH} characters."
+            )
+        self._value = v
 
     def __repr__(self):
         return f"Note('{self.value}')"
 
+
+# =========================
+# RECORD
+# =========================
 
 class Record:
     def __init__(self, name: str):
         name = name.strip()
         if not name:
             raise DomainValidationError("Name cannot be empty.")
-        if not re.match(r"^[A-Za-z\s\-]+$", name):
+        if not re.fullmatch(r"[A-Za-z\s\-]+", name):
             raise DomainValidationError("Name must contain Latin characters only.")
+
         self.name = name
         self.phones: List[Phone] = []
         self.emails: List[Email] = []
@@ -136,25 +164,20 @@ class Record:
         self.notes: List[Note] = []
 
     def get_days_to_birthday(self) -> Optional[int]:
-        if self.birthday:
-            return self.birthday.days_to_birthday()
-        return None
+        return self.birthday.days_to_birthday() if self.birthday else None
 
     def get_age_next_birthday(self) -> Optional[int]:
-        """Return the age the contact will turn on their next birthday, or None."""
-        if self.birthday:
-            return self.birthday.age_next_birthday()
-        return None
+        return self.birthday.age_next_birthday() if self.birthday else None
 
     def add_phone(self, phone: Phone):
-        if phone.value not in [p.value for p in self.phones]:
+        if phone.value not in {p.value for p in self.phones}:
             self.phones.append(phone)
 
     def remove_phone(self, phone_str: str):
         self.phones = [p for p in self.phones if p.value != phone_str]
 
     def add_email(self, email: Email):
-        if email.value not in [e.value for e in self.emails]:
+        if email.value not in {e.value for e in self.emails}:
             self.emails.append(email)
 
     def remove_email(self, email_str: str):
@@ -167,7 +190,7 @@ class Record:
         self.birthday = None
 
     def add_tag(self, tag: Tag):
-        if tag.value not in [t.value for t in self.tags]:
+        if tag.value not in {t.value for t in self.tags}:
             self.tags.append(tag)
 
     def remove_tag(self, tag_str: str):
@@ -192,7 +215,7 @@ class Record:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> 'Record':
+    def from_dict(cls, data: dict) -> "Record":
         record = cls(data["name"])
         for p in data.get("phones", []):
             record.add_phone(Phone(p))
@@ -207,41 +230,47 @@ class Record:
         return record
 
     def __repr__(self):
-        return f"Record(name='{self.name}', phones={len(self.phones)}, emails={len(self.emails)})"
+        return (
+            f"Record(name='{self.name}', phones={len(self.phones)}, "
+            f"emails={len(self.emails)})"
+        )
 
+
+# =========================
+# ADDRESS BOOK
+# =========================
 
 class AddressBook:
     def __init__(self):
-        self.records: List[Record] = []
+        self._records: List[Record] = []
 
     def get_all(self) -> List[Record]:
-        return self.records
+        return list(self._records)
 
     def add_record(self, record: Record) -> None:
         if self.find(record.name):
             raise DomainValidationError(f"Contact '{record.name}' already exists.")
-        self.records.append(record)
+        self._records.append(record)
 
     def delete_record(self, name: str) -> None:
-        for r in self.records:
-            if r.name.lower() == name.strip().lower():
-                self.records.remove(r)
+        name = name.strip().lower()
+        for r in self._records:
+            if r.name.lower() == name:
+                self._records.remove(r)
                 return
         raise DomainValidationError(f"Contact '{name}' not found.")
 
     def find(self, name: str) -> Optional[Record]:
-        for r in self.records:
-            if r.name.lower() == name.strip().lower():
-                return r
-        return None
+        name = name.strip().lower()
+        return next((r for r in self._records if r.name.lower() == name), None)
 
     def search(self, query: str) -> List[Record]:
         query = query.strip().lower()
         if not query:
-            return self.records
-        
+            return self.get_all()
+
         results = []
-        for r in self.records:
+        for r in self._records:
             if query in r.name.lower():
                 results.append(r)
                 continue
@@ -254,29 +283,34 @@ class AddressBook:
             if any(query in t.value for t in r.tags):
                 results.append(r)
                 continue
+            if any(query in n.value.lower() for n in r.notes):
+                results.append(r)
+                continue
         return results
 
     def sort(self, by: str = "name", desc: bool = False) -> List[Record]:
         by = by.strip().lower()
+
         if by == "name":
-            return sorted(self.records, key=lambda r: r.name.lower(), reverse=desc)
+            key = lambda r: r.name.lower()
         elif by == "phone":
-            def get_phone_num(r):
-                if not r.phones: return 0
-                return int(re.sub(r'\D', '', r.phones[0].value))
-            return sorted(self.records, key=get_phone_num, reverse=desc)
+            def key(r):
+                if not r.phones:
+                    return 0
+                digits = re.sub(r"\D", "", r.phones[0].value)
+                return int(digits) if digits else 0
         elif by == "email":
-            return sorted(self.records, key=lambda r: r.emails[0].value.lower() if r.emails else "", reverse=desc)
+            key = lambda r: r.emails[0].value.lower() if r.emails else ""
         elif by == "birthday":
-            def get_upcoming(r):
-                d = r.get_days_to_birthday()
-                return d if d is not None else 9999
-            return sorted(self.records, key=get_upcoming, reverse=desc)
+            key = lambda r: r.get_days_to_birthday() if r.get_days_to_birthday() is not None else 9999
         elif by == "tag":
-            return sorted(self.records, key=lambda r: r.tags[0].value if r.tags else "", reverse=desc)
+            key = lambda r: r.tags[0].value if r.tags else ""
         else:
-            return self.records
+            return self.get_all()
 
-    def set_records(self, records: List[Record]):
-        self.records = records
+        return sorted(self._records, key=key, reverse=desc)
 
+    def set_records(self, records: List[Record]) -> None:
+        if not all(isinstance(r, Record) for r in records):
+            raise DomainValidationError("set_records expects a list of Record objects.")
+        self._records = list(records)

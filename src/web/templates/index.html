@@ -1,34 +1,62 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="actions-bar">
-    <!-- FIX #1: Proper search wrapper so icon never overlaps text -->
+<section class="actions-bar" aria-label="Actions">
+    <!-- Search -->
     <div class="search-bar">
-        <div class="search-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="Search contacts…" class="live-search" autocomplete="off">
+        <div class="search-wrapper" role="search">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <label for="searchInput" class="sr-only">Search contacts</label>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search contacts…"
+                class="live-search"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search contacts"
+            >
         </div>
     </div>
-    
-    <div class="import-export">
-        <button id="importBtn" class="btn btn-secondary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+
+    <!-- Actions -->
+    <div class="import-export" aria-label="Import and export actions">
+        <button id="importBtn" class="btn btn-secondary" type="button" aria-haspopup="dialog" aria-controls="importModal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
             Import
         </button>
-        <button id="exportBtn" class="btn btn-secondary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+
+        <button id="exportBtn" class="btn btn-secondary" type="button" aria-haspopup="dialog" aria-controls="exportModal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
             Export
         </button>
-        <button id="addContactBtn" class="btn btn-primary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+
+        <button id="addContactBtn" class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="contactModal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
             Add Contact
         </button>
     </div>
 </section>
 
-<section class="contacts-table-section">
+<section class="contacts-table-section" aria-label="Contacts table">
     <h2>Contacts</h2>
-    <div style="overflow-x: auto;">
+
+    <div
+        id="filterSummaryBar"
+        class="filter-summary-bar"
+        style="display: none;"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-label="Active filters summary"
+    ></div>
+
+    <div style="overflow-x: auto;" aria-label="Scrollable contacts table">
         <table class="contacts-table" id="contactsTable">
             <colgroup>
                 <col class="col-name">
@@ -42,17 +70,89 @@
             </colgroup>
             <thead>
                 <tr>
-                    <th data-sort="name"     class="sortable">🧑 Name ⇕</th>
-                    <th data-sort="phone"    class="sortable">📞 Phones ⇕</th>
-                    <th data-sort="email"    class="sortable">✉ Emails ⇕</th>
-                    <th data-sort="birthday" class="sortable">🎂 Birthday ⇕</th>
-                    <th>⏳ Days</th>
-                    <th data-sort="tag"      class="sortable">🏷 Tags ⇕</th>
-                    <th>📝 Notes</th>
-                    <th>⚙ Actions</th>
+                    <th scope="col" data-sort="name" class="sortable" aria-sort="none">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" aria-hidden="true">🧑</span> Name ⇕</span>
+                        </div>
+                    </th>
+
+                    <th scope="col" data-sort="phone" class="sortable" aria-sort="none">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" aria-hidden="true">📞</span> Phones ⇕</span>
+                        </div>
+                    </th>
+
+                    <th scope="col" data-sort="email" class="sortable with-filter" aria-sort="none">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" style="font-size: 1.25em;" aria-hidden="true">📧</span> Emails ⇕</span>
+                            <button
+                                class="filter-icon"
+                                type="button"
+                                data-filter="emails"
+                                title="Filter by Domain"
+                                aria-label="Filter emails by domain"
+                            >
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M1.5 1.5h13l-5 6.5v5.5l-3 1v-6.5l-5-6.5zm1.5 1.5l4 5.2v4.8l1-.5v-4.3l4-5.2h-9z" fill-rule="evenodd" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </th>
+
+                    <th scope="col" data-sort="birthday" class="sortable with-filter" aria-sort="none">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" aria-hidden="true">🎂</span> Birthday ⇕</span>
+                            <button
+                                class="filter-icon"
+                                type="button"
+                                data-filter="birthday"
+                                title="Filter by Month"
+                                aria-label="Filter birthdays by month"
+                            >
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M1.5 1.5h13l-5 6.5v5.5l-3 1v-6.5l-5-6.5zm1.5 1.5l4 5.2v4.8l1-.5v-4.3l4-5.2h-9z" fill-rule="evenodd" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </th>
+
+                    <th scope="col">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" aria-hidden="true">⏳</span> Days</span>
+                        </div>
+                    </th>
+
+                    <th scope="col" data-sort="tag" class="sortable with-filter" aria-sort="none">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" aria-hidden="true">🏷</span> Tags ⇕</span>
+                            <button
+                                class="filter-icon"
+                                type="button"
+                                data-filter="tags"
+                                title="Filter by Tag"
+                                aria-label="Filter by tag"
+                            >
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M1.5 1.5h13l-5 6.5v5.5l-3 1v-6.5l-5-6.5zm1.5 1.5l4 5.2v4.8l1-.5v-4.3l4-5.2h-9z" fill-rule="evenodd" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </th>
+
+                    <th scope="col">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" aria-hidden="true">📝</span> Notes</span>
+                        </div>
+                    </th>
+
+                    <th scope="col">
+                        <div class="th-wrapper">
+                            <span class="th-content"><span class="col-icon" style="font-size: 1.25em;" aria-hidden="true">⚙️</span> Actions</span>
+                        </div>
+                    </th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody aria-live="polite" aria-relevant="all">
                 <!-- Populated via JavaScript -->
             </tbody>
         </table>
@@ -60,43 +160,102 @@
 </section>
 
 <!-- ========== Contact Edit/Add Modal ========== -->
-<div id="contactModal" class="modal">
+<div
+    id="contactModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="contactModalDesc"
+    tabindex="-1"
+>
     <div class="modal-content">
-        <button class="close-modal" aria-label="Close">&times;</button>
+        <button class="close-modal" type="button" aria-label="Close dialog">&times;</button>
         <h2 id="modalTitle">Add Contact</h2>
-        <form id="contactForm">
+        <p id="contactModalDesc" class="sr-only">Use this form to add or edit a contact.</p>
+
+        <form id="contactForm" novalidate>
             <input type="hidden" id="originalName">
+
             <div class="form-group">
-                <label>Name <span style="color:var(--danger)">*</span></label>
-                <input type="text" id="contactName" placeholder="Full name" required autocomplete="off">
-                <div id="error-name" class="inline-error"></div>
+                <label for="contactName">Name <span style="color:var(--danger)">*</span></label>
+                <input
+                    type="text"
+                    id="contactName"
+                    placeholder="Full name"
+                    required
+                    aria-required="true"
+                    autocomplete="off"
+                    aria-describedby="error-name"
+                >
+                <div id="error-name" class="inline-error" role="alert" aria-live="polite"></div>
             </div>
+
             <div class="form-group">
-                <label>Phones <small style="color:var(--text-muted)">(comma separated, e.g. +1XXXXXXXXXX)</small></label>
-                <input type="text" id="contactPhones" placeholder="+1XXXXXXXXXX, +44XXXXXXXXXX" autocomplete="off">
-                <div id="error-phones" class="inline-error"></div>
+                <label for="contactPhones">Phones <span style="color:var(--danger)">*</span> <small style="color:var(--text-muted)">(comma separated, e.g. +1XXXXXXXXXX)</small></label>
+                <input
+                    type="text"
+                    id="contactPhones"
+                    placeholder="+1XXXXXXXXXX, +44XXXXXXXXXX"
+                    autocomplete="off"
+                    inputmode="tel"
+                    aria-describedby="error-phones"
+                >
+                <div id="error-phones" class="inline-error" role="alert" aria-live="polite"></div>
             </div>
+
             <div class="form-group">
-                <label>Emails <small style="color:var(--text-muted)">(comma separated)</small></label>
-                <input type="text" id="contactEmails" placeholder="user@example.com" autocomplete="off">
-                <div id="error-emails" class="inline-error"></div>
+                <label for="contactEmails">Emails <small style="color:var(--text-muted)">(comma separated)</small></label>
+                <input
+                    type="text"
+                    id="contactEmails"
+                    placeholder="user@example.com"
+                    autocomplete="off"
+                    inputmode="email"
+                    aria-describedby="error-emails"
+                >
+                <div id="error-emails" class="inline-error" role="alert" aria-live="polite"></div>
             </div>
+
             <div class="form-group">
-                <label>Birthday <small style="color:var(--text-muted)">(YYYY-MM-DD)</small></label>
-                <input type="text" id="contactBirthday" placeholder="1990-01-01" autocomplete="off">
-                <div id="error-birthday" class="inline-error"></div>
+                <label for="contactBirthday">Birthday <small style="color:var(--text-muted)">(DD.MM.YYYY)</small></label>
+                <input
+                    type="text"
+                    id="contactBirthday"
+                    placeholder="01.01.1990"
+                    autocomplete="off"
+                    inputmode="numeric"
+                    aria-describedby="error-birthday"
+                >
+                <div id="error-birthday" class="inline-error" role="alert" aria-live="polite"></div>
             </div>
+
             <div class="form-group">
-                <label>Tags <small style="color:var(--text-muted)">(comma separated)</small></label>
-                <input type="text" id="contactTags" placeholder="friend, colleague" autocomplete="off">
-                <div id="error-tags" class="inline-error"></div>
+                <label for="contactTags">Tags <small style="color:var(--text-muted)">(comma separated)</small></label>
+                <input
+                    type="text"
+                    id="contactTags"
+                    placeholder="friend, colleague"
+                    autocomplete="off"
+                    aria-describedby="error-tags"
+                >
+                <div id="error-tags" class="inline-error" role="alert" aria-live="polite"></div>
             </div>
+
             <div class="form-group">
-                <label>Notes <small style="color:var(--text-muted)">(comma separated)</small></label>
-                <input type="text" id="contactNotes" placeholder="Met at conference, ..." autocomplete="off">
-                <div id="error-notes" class="inline-error"></div>
+                <label for="contactNotes">Notes <small style="color:var(--text-muted)">(free text)</small></label>
+                <input
+                    type="text"
+                    id="contactNotes"
+                    placeholder="Met at conference, prefers email…"
+                    autocomplete="off"
+                    aria-describedby="error-notes"
+                >
+                <div id="error-notes" class="inline-error" role="alert" aria-live="polite"></div>
             </div>
-            <div id="error-general" class="inline-error" style="margin-bottom: 1rem; text-align: center;"></div>
+
+            <div id="error-general" class="inline-error" role="alert" aria-live="polite" style="margin-bottom: 1rem; text-align: center;"></div>
+
             <div class="form-actions">
                 <button type="button" class="btn btn-secondary" id="cancelContactBtn">Cancel</button>
                 <button type="submit" class="btn btn-primary" id="saveContactBtn">Save Contact</button>
@@ -106,12 +265,20 @@
 </div>
 
 <!-- ========== Export Modal ========== -->
-<div id="exportModal" class="modal">
+<div
+    id="exportModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="exportTitle"
+    tabindex="-1"
+>
     <div class="modal-content">
-        <button class="close-import-modal" aria-label="Close">&times;</button>
-        <h2>Export Contacts</h2>
+        <button class="close-modal" type="button" aria-label="Close dialog">&times;</button>
+        <h2 id="exportTitle">Export Contacts</h2>
+
         <div class="form-group">
-            <label>Select Format:</label>
+            <label for="exportFormat">Select Format:</label>
             <select id="exportFormat">
                 <option value="json">JSON</option>
                 <option value="csv">CSV</option>
@@ -120,9 +287,12 @@
                 <option value="sqlite">SQLite</option>
             </select>
         </div>
+
         <div class="form-actions">
-            <button id="executeExportBtn" class="btn btn-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <button id="executeExportBtn" class="btn btn-primary" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
                 Download
             </button>
         </div>
@@ -130,22 +300,32 @@
 </div>
 
 <!-- ========== Import Modal ========== -->
-<div id="importModal" class="modal">
+<div
+    id="importModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="importTitle"
+    tabindex="-1"
+>
     <div class="modal-content">
-        <button class="close-import-modal" aria-label="Close">&times;</button>
-        <h2>Import Contacts</h2>
-        <div id="dragDropZone">
-            <p style="font-size:1.5rem;margin:0 0 0.5rem;">📂</p>
+        <button class="close-modal" type="button" aria-label="Close dialog">&times;</button>
+        <h2 id="importTitle">Import Contacts</h2>
+
+        <div id="dragDropZone" role="button" tabindex="0" aria-label="Drag and drop file here or click to select">
+            <p style="font-size:1.5rem;margin:0 0 0.5rem;" aria-hidden="true">📂</p>
             <p style="margin:0 0 0.25rem;font-weight:600;color:var(--text-primary);">Drag &amp; Drop file here</p>
             <p style="font-size:0.8rem;color:var(--text-muted);margin:0;">Supported: JSON, CSV, PKL, YAML, SQLite</p>
             <input type="file" id="importFileInput" style="display:none;" accept=".json,.csv,.pkl,.yaml,.yml,.sqlite">
         </div>
-        <div id="importPreview" style="display:none;">
+
+        <div id="importPreview" style="display:none;" aria-live="polite" aria-atomic="true">
             <p style="margin:0 0 0.25rem;"><strong>Detected Format:</strong> <span id="previewFormat" style="color:var(--primary)"></span></p>
             <p style="margin:0;"><strong>Status:</strong> <span id="previewCount"></span></p>
         </div>
+
         <div class="form-actions">
-            <button id="executeImportBtn" class="btn btn-primary" disabled>
+            <button id="executeImportBtn" class="btn btn-primary" type="button" disabled>
                 Confirm Import
             </button>
         </div>
@@ -153,33 +333,57 @@
 </div>
 
 <!-- ========== Welcome Modal ========== -->
-<div id="welcomeModal" class="modal">
+<div
+    id="welcomeModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeTitle"
+    tabindex="-1"
+>
     <div class="modal-content" style="text-align:center;">
-        <h2>👋 Welcome!</h2>
+        <h2 id="welcomeTitle">👋 Welcome!</h2>
         <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Enter your name to personalize your Address Book.</p>
+
         <div class="form-group">
-            <input type="text" id="welcomeName" placeholder="Your Name" required autocomplete="off">
+            <label for="welcomeName" class="sr-only">Your name</label>
+            <input type="text" id="welcomeName" placeholder="Your Name" required aria-required="true" autocomplete="off">
         </div>
+
         <div class="form-actions" style="justify-content:center;">
-            <button id="saveWelcomeBtn" class="btn btn-primary" style="width:100%;">Let's Go →</button>
+            <button id="saveWelcomeBtn" class="btn btn-primary" type="button" style="width:100%;">Let's Go →</button>
         </div>
     </div>
 </div>
 
 <!-- ========== Confirm Modal ========== -->
-<div id="confirmModal" class="modal">
+<div
+    id="confirmModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmTitle"
+    aria-describedby="confirmMessage"
+    tabindex="-1"
+>
     <div class="modal-content" style="text-align:center;">
         <h2 id="confirmTitle">Confirm Action</h2>
         <p id="confirmMessage" style="color:var(--text-secondary);margin:1rem 0 1.5rem;"></p>
+
         <div class="form-actions" style="justify-content:center;">
-            <button id="confirmNoBtn"  class="btn btn-secondary">Cancel</button>
-            <button id="confirmYesBtn" class="btn btn-danger">Confirm</button>
+            <button id="confirmNoBtn" class="btn btn-secondary" type="button">Cancel</button>
+            <button id="confirmYesBtn" class="btn btn-danger" type="button">Confirm</button>
         </div>
     </div>
 </div>
 
-<script id="uxMessagesData" type="application/json">
+<!-- Filter Popovers Container -->
+<div id="filterPopoversContainer" aria-live="polite" aria-atomic="true"></div>
+
+<!-- UX MESSAGES DATA (PHASE 2 & 5) -->
+<script type="application/json" id="uxMessagesData">
 {{ ux_messages | tojson | safe }}
 </script>
+
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 {% endblock %}
