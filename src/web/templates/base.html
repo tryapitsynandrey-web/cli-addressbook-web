@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Address Book — Personal contact manager with multi-format storage.">
     <title>Address Book</title>
+
+    <!-- Prevent theme flash (FOUC): set theme before CSS loads -->
+    <script>
+        (function () {
+            const STORAGE_KEY = 'addressBookTheme';
+            const saved = localStorage.getItem(STORAGE_KEY);
+            const system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const theme = (saved === 'light' || saved === 'dark') ? saved : system;
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,46 +26,80 @@
     <header class="app-header">
         <h1>📒 Address Book</h1>
         <div class="header-right">
-            <button class="theme-toggle" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle theme">
-                🌙 Dark
+            <button
+                class="theme-toggle"
+                id="themeToggleBtn"
+                type="button"
+                title="Toggle light/dark mode"
+                aria-label="Toggle theme"
+                aria-pressed="false"
+            >
+                🌙 Switch to Dark
             </button>
-            <nav>
+            <nav aria-label="Primary navigation">
                 <a href="{{ url_for('index') }}" class="nav-link">Home</a>
             </nav>
         </div>
     </header>
+
     <main class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 <div class="flashes">
                 {% for category, message in messages %}
-                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                    <div
+                        class="flash flash-{{ category }}"
+                        role="{{ 'alert' if category in ['error', 'danger'] else 'status' }}"
+                        aria-live="{{ 'assertive' if category in ['error', 'danger'] else 'polite' }}"
+                    >
+                        {{ message }}
+                    </div>
                 {% endfor %}
                 </div>
             {% endif %}
         {% endwith %}
+
         {% block content %}{% endblock %}
     </main>
+
     <script>
-        /* Theme toggle — persisted in localStorage */
-        (function() {
-            const saved = localStorage.getItem('addressBookTheme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-            const btn = document.getElementById('themeToggleBtn');
-            if (btn) btn.textContent = saved === 'dark' ? '☀️ Light' : '🌙 Dark';
-        })();
-        document.addEventListener('DOMContentLoaded', () => {
-            const btn = document.getElementById('themeToggleBtn');
-            if (!btn) return;
-            btn.addEventListener('click', () => {
-                const html = document.documentElement;
-                const current = html.getAttribute('data-theme');
-                const next = current === 'dark' ? 'light' : 'dark';
-                html.setAttribute('data-theme', next);
-                localStorage.setItem('addressBookTheme', next);
-                btn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+        (function () {
+            const STORAGE_KEY = 'addressBookTheme';
+
+            function getTheme() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved === 'light' || saved === 'dark') return saved;
+                const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                return systemDark ? 'dark' : 'light';
+            }
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+
+                const btn = document.getElementById('themeToggleBtn');
+                if (!btn) return;
+
+                const next = theme === 'dark' ? 'light' : 'dark';
+                btn.textContent = next === 'dark' ? '🌙 Switch to Dark' : '☀️ Switch to Light';
+                btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+                btn.setAttribute('title', `Switch to ${next} mode`);
+                btn.setAttribute('aria-label', `Switch to ${next} mode`);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                applyTheme(getTheme());
+
+                const btn = document.getElementById('themeToggleBtn');
+                if (!btn) return;
+
+                btn.addEventListener('click', () => {
+                    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+                    const next = current === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                });
             });
-        });
+        })();
     </script>
 </body>
 </html>

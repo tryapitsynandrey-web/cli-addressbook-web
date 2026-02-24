@@ -1,18 +1,7 @@
-"""
-import_normalizer.py
-
-Pre-processing helpers that transform raw imported data (from any external
-source format) into clean, validated dicts that Record.from_dict() can safely
-consume.
-
-This module does NOT modify the domain models or persistence layer.
-All normalization happens at the boundary: raw file bytes → structured dict.
-"""
 from __future__ import annotations
-
 import re
 import logging
-from datetime import datetime
+from datetime import datetime, date
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -21,113 +10,114 @@ logger = logging.getLogger(__name__)
 # Date normalization
 # ---------------------------------------------------------------------------
 _DATE_INPUT_FORMATS = [
-    "%d-%m-%Y",   # 19-11-1952  (the exported CLI bot format)
-    "%Y-%m-%d",   # 1952-11-19  (ISO / our internal Birthday model format)
-    "%d.%m.%Y",   # 19.11.1952  (European dot notation)
-    "%d/%m/%Y",   # 19/11/1952  (slash variant)
-    "%m/%d/%Y",   # 11/19/1952  (US format, last resort)
+    "%d-%m-%Y",   # 19-11-1952
+    "%Y-%m-%d",   # 1952-11-19
+    "%d.%m.%Y",   # 19.11.1952
+    "%d/%m/%Y",   # 19/11/1952
+    "%m/%d/%Y",   # 11/19/1952 (last resort)
 ]
-
-# The Birthday domain model stores and validates dates in YYYY-MM-DD format
 _DATE_OUTPUT_FORMAT = "%Y-%m-%d"
 
 
 def normalize_date(value: Any) -> Optional[str]:
-    """
-    Accept any common date string and return YYYY-MM-DD (what Birthday expects).
-    Returns None if the value cannot be parsed.
-    """
-    if not value or not isinstance(value, str):
+    """Return YYYY-MM-DD or None if unparseable/invalid for Birthday."""
+    if not isinstance(value, str):
         return None
     value = value.strip()
     if not value:
         return None
 
+    current_year = date.today().year
+
     for fmt in _DATE_INPUT_FORMATS:
         try:
             dt = datetime.strptime(value, fmt)
-            # Sanity guard: refuse obviously wrong years
-            if dt.year < 1900 or dt.year > datetime.now().year:
+            if dt.year < 1900 or dt.year > current_year:
                 return None
             return dt.strftime(_DATE_OUTPUT_FORMAT)
         except ValueError:
             continue
 
-    logger.warning(f"normalize_date: unrecognised date value '{value}', skipping.")
+    logger.warning("normalize_date: unrecognised date value '%s', skipping.", value)
     return None
 
 
 # ---------------------------------------------------------------------------
 # Phone normalization
 # ---------------------------------------------------------------------------
-# Supported international prefixes as per the domain Phone validator
-_VALID_PHONE_RE = re.compile(
-    r"^\+(380\d{9}|1\d{10}|44\d{10}|[34]\d{8,14})$"
-)
+# Keep in sync with domain Phone validator (recommended: E.164 light)
+_VALID_PHONE_RE = re.compile(r"^\+\d{8,15}$")
 
 
 def normalize_phones(raw: Any) -> List[str]:
     """
-    Accept str, list[str], or None. Returns a deduplicated list of valid
-    phone strings (stripped, validated against the domain regex).
+    Accept str, list, or None. Returns deduplicated list of valid E.164 phones.
     """
     if not raw:
         return []
 
     if isinstance(raw, str):
-        # Could be comma-separated
-        raw = [p.strip() for p in raw.split(",") if p.strip()]
-    elif not isinstance(raw, list):
+        # Accept comma/semicolon separated variants
+        parts = re.split(r"[;,]", raw)
+        raw_list = [p.strip() for p in parts if p.strip()]
+    elif isinstance(raw, list):
+        raw_list = raw
+    else:
         return []
 
-    seen: set = set()
+    seen: set[str] = set()
     result: List[str] = []
-    for phone in raw:
+
+    for phone in raw_list:
         phone = str(phone).strip()
         if not phone:
             continue
-        if _VALID_PHONE_RE.match(phone):
+        if _VALID_PHONE_RE.fullmatch(phone):
             if phone not in seen:
                 seen.add(phone)
                 result.append(phone)
         else:
-            logger.warning(f"normalize_phones: invalid phone '{phone}' skipped.")
+            logger.warning("normalize_phones: invalid phone '%s' skipped.", phone)
+
     return result
 
 
 # ---------------------------------------------------------------------------
 # Email normalization
 # ---------------------------------------------------------------------------
+# Keep in sync with domain Email validator (supports subdomains)
 _VALID_EMAIL_RE = re.compile(
-    r"^[a-zA-Z0-9_.+\-]+@[a-zA-Z0-9\-]+\.[a-zA-Z0-9\-]{2,24}$"
+    r"^[a-zA-Z0-9_.+\-]+@([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,24}$"
 )
 
 
 def normalize_emails(raw: Any) -> List[str]:
-    """
-    Accept str, list[str], or None. Returns a deduplicated list of valid
-    lowercase email strings.
-    """
+    """Accept str, list, or None. Returns deduplicated list of valid emails."""
     if not raw:
         return []
 
     if isinstance(raw, str):
-        raw = [e.strip() for e in raw.split(",") if e.strip()]
-    elif not isinstance(raw, list):
+        parts = re.split(r"[;,]", raw)
+        raw_list = [e.strip() for e in parts if e.strip()]
+    elif isinstance(raw, list):
+        raw_list = raw
+    else:
         return []
 
-    seen: set = set()
+    seen: set[str] = set()
     result: List[str] = []
-    for email in raw:
+
+    for email in raw_list:
         email = str(email).strip().lower()
         if not email:
             continue
-        if _VALID_EMAIL_RE.match(email):
+        if _VALID_EMAIL_RE.fullmatch(email):
             if email not in seen:
                 seen.add(email)
                 result.append(email)
         else:
-            logger.warning(f"normalize_emails: invalid email '{email}' skipped.")
+            logger.warning("normalize_emails: invalid email '%s' skipped.", email)
+
     return result
 
 
@@ -136,42 +126,40 @@ def normalize_emails(raw: Any) -> List[str]:
 # ---------------------------------------------------------------------------
 
 def normalize_list_field(raw: Any) -> List[str]:
-    """Coerce str / list[str] / None into a clean list of non-empty strings."""
+    """Coerce str / list / None into a clean list of non-empty strings."""
     if not raw:
         return []
+
     if isinstance(raw, str):
-        return [s.strip() for s in raw.split(",") if s.strip()]
+        parts = re.split(r"[;,]", raw)
+        return [s.strip() for s in parts if s.strip()]
+
     if isinstance(raw, list):
         return [str(s).strip() for s in raw if str(s).strip()]
+
     return []
 
 
 # ---------------------------------------------------------------------------
-# JSON root-level normalizer  (the critical fix)
+# JSON root-level normalizer
 # ---------------------------------------------------------------------------
 
 def normalize_json_contacts(raw: Any) -> List[Dict[str, Any]]:
     """
     Accept either:
-      - A list of contact dicts  (our internal save format)
-      - A dict of  {name: contact_data}  (CLI bot export format)
-
-    Returns a list of normalized dicts ready for Record.from_dict().
-    Raises ValueError if root type is neither list nor dict.
+      - list[dict] (internal save format)
+      - dict[name -> dict] (CLI export format)
+    Return list of normalized dicts for Record.from_dict().
     """
     if isinstance(raw, list):
         return _normalize_contact_list(raw)
-
     if isinstance(raw, dict):
         return _normalize_contact_dict(raw)
-
-    raise ValueError(
-        f"JSON root must be a list or dict, got {type(raw).__name__}"
-    )
+    raise ValueError(f"JSON root must be a list or dict, got {type(raw).__name__}")
 
 
 def _normalize_contact_list(raw: List[Any]) -> List[Dict[str, Any]]:
-    result = []
+    result: List[Dict[str, Any]] = []
     for item in raw:
         if not isinstance(item, dict):
             logger.warning("normalize_json_contacts: list item is not a dict, skipping.")
@@ -181,16 +169,11 @@ def _normalize_contact_list(raw: List[Any]) -> List[Dict[str, Any]]:
 
 
 def _normalize_contact_dict(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """
-    Convert  { "Victor Hill": { "phones": [...], "email": "...", ... } }
-    into a normalized list.
-    """
-    result = []
+    result: List[Dict[str, Any]] = []
     for name, data in raw.items():
         if not isinstance(data, dict):
-            logger.warning(f"normalize_json_contacts: value for '{name}' is not a dict, skipping.")
+            logger.warning("normalize_json_contacts: value for '%s' is not a dict, skipping.", name)
             continue
-        # Inject the name key so _normalize_single_contact can find it
         contact = dict(data)
         contact["name"] = name
         result.append(_normalize_single_contact(contact))
@@ -198,18 +181,17 @@ def _normalize_contact_dict(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def _normalize_single_contact(data: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Produce a clean dict with all expected keys, validated and type-safe.
-    Compatible with Record.from_dict().
-    """
-    # Handle both 'email' (str/list) and 'emails' field names
     email_raw = data.get("emails") or data.get("email")
 
+    name = str(data.get("name", "")).strip()
+    if not name:
+        logger.warning("normalize_contact: empty name encountered; downstream may reject this record.")
+
     return {
-        "name":    str(data.get("name", "")).strip(),
-        "phones":  normalize_phones(data.get("phones")),
-        "emails":  normalize_emails(email_raw),
+        "name": name,
+        "phones": normalize_phones(data.get("phones")),
+        "emails": normalize_emails(email_raw),
         "birthday": normalize_date(data.get("birthday")),
-        "tags":    normalize_list_field(data.get("tags")),
-        "notes":   normalize_list_field(data.get("notes")),
+        "tags": normalize_list_field(data.get("tags")),
+        "notes": normalize_list_field(data.get("notes")),
     }

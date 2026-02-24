@@ -1,12 +1,9 @@
-/* ===================================================
-   ADDRESS BOOK — PREMIUM DARK THEME
-   =================================================== */
-
 /* ---------- CSS Variables ---------- */
 :root {
     --primary:          #6366f1;     /* Indigo 500 */
     --primary-hover:    #4f46e5;     /* Indigo 600 */
     --primary-glow:     rgba(99, 102, 241, 0.25);
+    --primary-light:    #a5b4fc;     /* Indigo 300 (used in filter chips) */
     --danger:           #f87171;
     --danger-hover:     #ef4444;
     --success:          #34d399;
@@ -39,7 +36,7 @@
     --radius-xl:  20px;
 
     /* Motion */
-    --transition: all 0.2s ease;
+    --transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ============================================================
@@ -52,6 +49,7 @@ body {
     background: var(--bg-gradient);
     background-attachment: fixed;
     color: var(--text-primary);
+    transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
     margin: 0;
     padding: 0;
     line-height: 1.6;
@@ -151,6 +149,7 @@ body {
     transition: var(--transition);
     text-decoration: none;
     white-space: nowrap;
+    vertical-align: middle;
 }
 
 .btn-small {
@@ -234,7 +233,7 @@ body {
     z-index: 1;
 }
 
-.live-search {
+input[type="text"].live-search {
     width: 100%;
     padding: 0.625rem 0.875rem 0.625rem 2.6rem; /* left pad clears icon */
     background: var(--surface);
@@ -288,31 +287,33 @@ body {
    ============================================================ */
 .contacts-table {
     width: 100%;
-    /* table-layout: fixed ensures columns honour explicit widths and
-       text cannot push columns wider than intended */
-    table-layout: fixed;
+    /* Let the browser determine the best width for each column */
+    table-layout: auto;
+    /* Ensure there is enough horizontal space to prevent cramping */
+    min-width: 1300px;
     border-collapse: collapse;
     text-align: left;
     font-size: 0.875rem;
 }
 
-/*
-  Column width allocation across the 8 columns:
-  Name | Phones | Email | Birthday | Days | Tags | Notes | Actions
-  Each col element in the HTML <colgroup> maps to these widths.
+/* 
+  Since we moved to table-layout: auto, we can remove the strict % widths
+  and rely on min/max constraints or white-space behavior instead. 
 */
-.col-name     { width: 14%; }
-.col-phones   { width: 13%; }
-.col-email    { width: 16%; }
-.col-birthday { width: 10%; }
-.col-days     { width: 7%; }
-.col-tags     { width: 11%; }
-.col-notes    { width: 18%; }
-.col-actions  { width: 11%; }
+.col-actions  { min-width: 140px; }
+
+.col-icon {
+    display: inline-block;
+    width: 1.4rem;
+    text-align: center;
+    font-size: 1.15em;
+    margin-right: 0.2rem;
+    vertical-align: text-bottom;
+}
 
 .contacts-table th {
     padding: 0.875rem 1rem;
-    background: rgba(15, 23, 42, 0.8);
+    background: rgba(15, 23, 42, 1);
     color: var(--text-muted);
     font-size: 0.7rem;
     font-weight: 700;
@@ -324,9 +325,24 @@ body {
     border-bottom: 1px solid var(--border);
     /* Sticky — z-index on the parent thead avoids per-cell stacking conflicts */
     position: sticky;
-    top: 57px;
+    top: 0;
     z-index: 5;
     vertical-align: middle;
+}
+
+/* Added span to group text/icon so space-between strictly separates text from filter */
+.th-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.th-content {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* thead itself gets a higher z-index so it lifts above tbody on scroll
@@ -341,12 +357,8 @@ body {
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
     color: var(--text-primary);
-    /* Clamp overflow — never let one cell push into the next */
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     min-height: 60px;
-    max-width: 0;   /* Required for text-overflow to work with table-layout:fixed */
+    /* Remove strict overflow constraints to let cells naturally expand with table-layout: auto */
 }
 
 /* Notes and tags cells should wrap, not truncate */
@@ -388,6 +400,7 @@ body {
     line-height: 1.45;
     white-space: normal;
     word-break: break-word;
+    max-width: 220px;
 }
 
 .notes-col { max-width: 220px; }
@@ -457,28 +470,13 @@ body {
 /* ============================================================
    ACTIONS CELL — Dedicated column, never overlaps
    ============================================================ */
-.actions-cell {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-    /* Prevent flex children from collapsing the column */
-    flex-wrap: nowrap;
+.contacts-table td.actions-cell {
     white-space: nowrap;
     overflow: visible; /* buttons must always be clickable */
+    vertical-align: middle;
 }
-
-/* Notes cell */
-.notes-text {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 0.83rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
-    max-width: 220px;
+.contacts-table td.actions-cell .btn {
+    margin-right: 6px;
 }
 
 .notes-more {
@@ -751,7 +749,7 @@ select {
 }
 
 [data-theme="light"] .contacts-table th {
-    background: rgba(241, 245, 249, 0.95);
+    background: #f1f5f9;
     color: #64748b;
 }
 
@@ -797,4 +795,226 @@ select {
 
 [data-theme="light"] select {
     background-color: #ffffff;
+}
+
+/* ============================================================
+   COLUMN FILTERS (PHASE 6)
+   ============================================================ */
+
+/* Filter Icon in Header */
+.filter-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+}
+
+.filter-icon:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-icon.active {
+    color: var(--primary);
+}
+
+[data-theme="light"] .filter-icon:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Filter Summary Bar */
+.filter-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(99, 102, 241, 0.15); /* Primary subtle */
+    color: var(--primary-light);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.filter-chip-remove {
+    margin-left: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.filter-chip-remove:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+[data-theme="light"] .filter-chip-remove:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #000;
+}
+
+.filter-summary-clear-all {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    margin-left: auto; /* Push to right */
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.2s;
+}
+
+.filter-summary-clear-all:hover {
+    text-decoration-color: var(--text-muted);
+    color: var(--text-primary);
+}
+
+/* Filter Popovers */
+.filter-popover {
+    position: absolute;
+    z-index: 1000;
+    width: 260px;
+    background: var(--surface-hover); /* Slightly lighter than surface */
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    display: none; /* Toggled via JS */
+    flex-direction: column;
+    overflow: hidden;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .filter-popover {
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.filter-popover.show {
+    display: flex;
+}
+
+.filter-popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(0,0,0,0.1);
+    font-weight: 600;
+}
+
+[data-theme="light"] .filter-popover-header {
+    background: #f8fafc;
+}
+
+.filter-popover-header .clear-btn {
+    font-size: 0.8rem;
+    color: var(--primary);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+}
+
+.filter-popover-header .clear-btn:hover {
+    text-decoration: underline;
+}
+
+.filter-popover-search {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-popover-search input {
+    width: 100%;
+    padding: 6px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+}
+
+.filter-popover-list {
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.filter-popover-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.filter-popover-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .filter-popover-item:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.filter-popover-item input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.filter-popover-item input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.filter-popover-item-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-popover-item-count {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-left: 8px;
+    background: rgba(255,255,255,0.08);
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+[data-theme="light"] .filter-popover-item-count {
+    background: rgba(0,0,0,0.05);
+}
+
+/* Empty state in popover */
+.filter-popover-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
 }

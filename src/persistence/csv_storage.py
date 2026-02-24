@@ -1,9 +1,11 @@
 import csv
 import os
 import logging
-from typing import List
+from typing import List, Iterable
+
 from src.persistence.storage import StorageBackend
 from src.domain.models import Record, Phone, Email, Birthday, Tag, Note
+from src.domain.exceptions import DomainValidationError
 from src.persistence.import_normalizer import normalize_date
 
 logger = logging.getLogger(__name__)
@@ -13,19 +15,43 @@ class CSVStorage(StorageBackend):
     def __init__(self, filepath: str = "data/data.csv"):
         self.filepath = filepath
 
+    def _ensure_parent_dir(self) -> None:
+        parent = os.path.dirname(self.filepath)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+
+    @staticmethod
+    def _split_multi(raw: str) -> Iterable[str]:
+        """
+        Split multi-value CSV fields. Supports ';' first, then ',' for backward compatibility.
+        """
+        raw = (raw or "").strip()
+        if not raw:
+            return []
+        delim = ';' if ';' in raw else ','
+        return (part.strip() for part in raw.split(delim) if part.strip())
+
     def save(self, records: List[Record]) -> None:
-        with open(self.filepath, mode='w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f, delimiter=',', quoting=csv.QUOTE_MINIMAL)
-            writer.writerow(['name', 'phones', 'emails', 'birthday', 'tags', 'notes'])
+        self._ensure_parent_dir()
+
+        with open(self.filepath, mode="w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(
+                f,
+                delimiter=",",
+                quoting=csv.QUOTE_MINIMAL,
+                lineterminator="\n",
+            )
+            writer.writerow(["name", "phones", "emails", "birthday", "tags", "notes"])
+
             for r in records:
                 d = r.to_dict()
                 writer.writerow([
-                    d['name'],
-                    ';'.join(d['phones']),
-                    ';'.join(d['emails']),
-                    d['birthday'] if d['birthday'] else '',
-                    ';'.join(d['tags']),
-                    ';'.join(d['notes'])
+                    d["name"],
+                    ";".join(d["phones"]),
+                    ";".join(d["emails"]),
+                    d["birthday"] or "",
+                    ";".join(d["tags"]),
+                    ";".join(d["notes"]),
                 ])
 
     def load(self) -> List[Record]:
@@ -33,78 +59,70 @@ class CSVStorage(StorageBackend):
             return []
 
         records: List[Record] = []
-        with open(self.filepath, mode='r', encoding='utf-8') as f:
+
+        with open(self.filepath, mode="r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
+
             for row_num, row in enumerate(reader, start=2):
-                try:
-                    name = (row.get('name') or '').strip()
-                    if not name:
-                        logger.warning(f"CSVStorage.load: row {row_num} has no name, skipping.")
-                        continue
-
-                    r = Record(name)
-
-                    # Phones: try semicolon first, then comma
-                    phones_raw = (row.get('phones') or '').strip()
-                    if phones_raw:
-                        delim = ';' if ';' in phones_raw else ','
-                        for p in phones_raw.split(delim):
-                            p = p.strip()
-                            if p:
-                                try:
-                                    r.add_phone(Phone(p))
-                                except Exception as e:
-                                    logger.warning(f"CSVStorage.load: row {row_num} skipping phone '{p}': {e}")
-
-                    # Emails: support both 'emails' and 'email' header
-                    emails_raw = (row.get('emails') or row.get('email') or '').strip()
-                    if emails_raw:
-                        delim = ';' if ';' in emails_raw else ','
-                        for e in emails_raw.split(delim):
-                            e = e.strip()
-                            if e:
-                                try:
-                                    r.add_email(Email(e))
-                                except Exception as ex:
-                                    logger.warning(f"CSVStorage.load: row {row_num} skipping email '{e}': {ex}")
-
-                    # Birthday: normalize through import_normalizer
-                    birthday_raw = (row.get('birthday') or '').strip()
-                    if birthday_raw:
-                        normalized = normalize_date(birthday_raw)
-                        if normalized:
-                            try:
-                                r.set_birthday(Birthday(normalized))
-                            except Exception as e:
-                                logger.warning(f"CSVStorage.load: row {row_num} skipping birthday '{birthday_raw}': {e}")
-                        else:
-                            logger.warning(f"CSVStorage.load: row {row_num} unparseable birthday '{birthday_raw}'")
-
-                    # Tags
-                    tags_raw = (row.get('tags') or '').strip()
-                    if tags_raw:
-                        delim = ';' if ';' in tags_raw else ','
-                        for t in tags_raw.split(delim):
-                            t = t.strip()
-                            if t:
-                                try:
-                                    r.add_tag(Tag(t))
-                                except Exception as e:
-                                    logger.warning(f"CSVStorage.load: row {row_num} skipping tag '{t}': {e}")
-
-                    # Notes
-                    notes_raw = (row.get('notes') or '').strip()
-                    if notes_raw:
-                        delim = ';' if ';' in notes_raw else ','
-                        for n in notes_raw.split(delim):
-                            n = n.strip()
-                            if n:
-                                r.add_note(Note(n))
-
-                    records.append(r)
-
-                except Exception as e:
-                    logger.warning(f"CSVStorage.load: row {row_num} skipped entirely: {e}")
+                name = (row.get("name") or "").strip()
+                if not name:
+                    logger.warning("CSVStorage.load: row %s has no name, skipping.", row_num)
                     continue
 
+                try:
+                    r = Record(name)
+                except DomainValidationError as e:
+                    logger.warning("CSVStorage.load: row %s invalid name '%s': %s", row_num, name, e)
+                    continue
+                except Exception as e:
+                    logger.warning("CSVStorage.load: row %s unexpected error creating Record: %s", row_num, e)
+                    continue
+
+                # Phones
+                for p in self._split_multi(row.get("phones")):
+                    try:
+                        r.add_phone(Phone(p))
+                    except DomainValidationError as e:
+                        logger.warning("CSVStorage.load: row %s skipping phone '%s': %s", row_num, p, e)
+
+                # Emails (support both headers)
+                emails_cell = (row.get("emails") or row.get("email") or "")
+                for e in self._split_multi(emails_cell):
+                    try:
+                        r.add_email(Email(e))
+                    except DomainValidationError as ex:
+                        logger.warning("CSVStorage.load: row %s skipping email '%s': %s", row_num, e, ex)
+
+                # Birthday
+                birthday_raw = (row.get("birthday") or "").strip()
+                if birthday_raw:
+                    normalized = normalize_date(birthday_raw)
+                    if not normalized:
+                        logger.warning("CSVStorage.load: row %s unparseable birthday '%s'", row_num, birthday_raw)
+                    else:
+                        try:
+                            r.set_birthday(Birthday(normalized))
+                        except DomainValidationError as e:
+                            logger.warning(
+                                "CSVStorage.load: row %s skipping birthday '%s' (normalized '%s'): %s",
+                                row_num, birthday_raw, normalized, e
+                            )
+
+                # Tags
+                for t in self._split_multi(row.get("tags")):
+                    try:
+                        r.add_tag(Tag(t))
+                    except DomainValidationError as e:
+                        logger.warning("CSVStorage.load: row %s skipping tag '%s': %s", row_num, t, e)
+
+                # Notes
+                # NOTE: This preserves your current "multiple notes in one cell separated by ; or ,".
+                # If notes can contain ';' or ',', consider switching to JSON-in-cell later.
+                for n in self._split_multi(row.get("notes")):
+                    try:
+                        r.add_note(Note(n))
+                    except DomainValidationError as e:
+                        logger.warning("CSVStorage.load: row %s skipping note (len=%s): %s", row_num, len(n), e)
+
+                records.append(r)
         return records
